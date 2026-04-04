@@ -1,0 +1,150 @@
+﻿
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  SUBTRACK COMPREHENSIVE BACKEND TEST
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+
+≡ƒôî HEALTH
+  Γ£à [200] GET /api/health
+
+≡ƒôî AUTH
+  Γ£à [400] POST /api/auth/signup ΓÇö missing fields
+  Γ£à [201] POST /api/auth/signup ΓÇö valid
+  Γ£à [400] POST /api/auth/signup ΓÇö duplicate email
+  Γ£à [200] POST /api/auth/login ΓÇö valid
+  Γ£à [401] POST /api/auth/login ΓÇö wrong password ΓåÆ 401
+  Γ£à [404] POST /api/auth/login ΓÇö unknown email ΓåÆ 404
+  Γ£à [401] Protected route ΓÇö no token ΓåÆ 401
+  Γ£à [401] Protected route ΓÇö bad token ΓåÆ 401
+
+≡ƒôî PRODUCTS
+  Γ£à [200] GET /api/products ΓÇö public
+  Γ£à [400] POST /api/products ΓÇö missing fields ΓåÆ 400
+  Γ£à [201] POST /api/products ΓÇö create
+  Γ£à [200] PUT /api/products/:id ΓÇö update
+  Γ£à [404] PUT /api/products/:id ΓÇö not found ΓåÆ 404
+  Γ£à [200] DELETE /api/products/:id ΓÇö delete
+  Γ£à [404] DELETE /api/products/:id ΓÇö not found ΓåÆ 404
+
+≡ƒôî PLANS
+  Γ£à [200] GET /api/plans ΓÇö public
+  Γ£à [400] POST /api/plans ΓÇö missing fields ΓåÆ 400
+  Γ£à [201] POST /api/plans ΓÇö create
+
+≡ƒôî SUBSCRIPTIONS
+  Γ£à [400] POST /api/subscriptions ΓÇö missing fields ΓåÆ 400
+  Γ£à [404] POST /api/subscriptions ΓÇö bad userId ΓåÆ 404
+  Γ£à [404] POST /api/subscriptions ΓÇö bad planId ΓåÆ 404
+  Γ£à [201] POST /api/subscriptions ΓÇö create + auto-invoice ΓÇö invoice auto-created Γ£ô
+  Γ£à [200] GET /api/subscriptions ΓÇö list
+  Γ£à [200] PATCH /api/subscriptions/:id/cancel
+  Γ£à [400] PATCH cancel already-cancelled ΓåÆ 400
+
+≡ƒôî INVOICES
+  Γ£à [200] GET /api/invoices ΓÇö list
+  Γ£à [200] GET /api/invoices/:id ΓÇö by ID (Vraj)
+  Γ£à [404] GET /api/invoices/:id ΓÇö not found ΓåÆ 404
+
+≡ƒôî PAYMENTS
+  Γ£à [200] GET /api/payments ΓÇö list (Vraj)
+  Γ£à [400] POST /api/payments ΓÇö missing fields ΓåÆ 400
+  Γ£à [404] POST /api/payments ΓÇö bad invoiceId ΓåÆ 404
+  Γ£à [201] POST /api/payments ΓÇö create + marks invoice Paid
+  Γ£à [400] POST /api/payments ΓÇö already paid ΓåÆ 400 (Vraj guard)
+
+≡ƒôî DASHBOARD (Vraj)
+  Γ£à [200] GET /api/dashboard ΓÇö stats
+  Γ£à [200] GET /api/dashboard/users ΓÇö user list
+  Γ£à [401] GET /api/dashboard ΓÇö no token ΓåÆ 401
+
+≡ƒôî TAXES (Vraj)
+  Γ£à [200] GET /api/taxes ΓÇö public list
+  Γ£à [400] POST /api/taxes ΓÇö missing percentage ΓåÆ 400
+  Γ£à [201] POST /api/taxes ΓÇö create
+  Γ£à [200] PUT /api/taxes/:id ΓÇö update
+  Γ£à [200] DELETE /api/taxes/:id ΓÇö delete
+
+≡ƒôî DISCOUNTS (Vraj)
+  Γ£à [200] GET /api/discounts ΓÇö public list
+  Γ£à [400] POST /api/discounts ΓÇö value > 100 ΓåÆ 400
+  Γ£à [400] POST /api/discounts ΓÇö invalid type ΓåÆ 400
+  Γ£à [201] POST /api/discounts ΓÇö create
+  Γ£à [200] PUT /api/discounts/:id ΓÇö update
+  Γ£à [200] DELETE /api/discounts/:id ΓÇö delete
+
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  FINAL REPORT
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+
+  Γ£à HEALTH ΓÇö 1/1
+      Γ£à [200] GET /api/health
+
+  Γ£à AUTH ΓÇö 8/8
+      Γ£à [400] POST /api/auth/signup ΓÇö missing fields
+      Γ£à [201] POST /api/auth/signup ΓÇö valid
+      Γ£à [400] POST /api/auth/signup ΓÇö duplicate email
+      Γ£à [200] POST /api/auth/login ΓÇö valid
+      Γ£à [401] POST /api/auth/login ΓÇö wrong password ΓåÆ 401
+      Γ£à [404] POST /api/auth/login ΓÇö unknown email ΓåÆ 404
+      Γ£à [401] Protected route ΓÇö no token ΓåÆ 401
+      Γ£à [401] Protected route ΓÇö bad token ΓåÆ 401
+
+  Γ£à PRODUCTS ΓÇö 7/7
+      Γ£à [200] GET /api/products ΓÇö public
+      Γ£à [400] POST /api/products ΓÇö missing fields ΓåÆ 400
+      Γ£à [201] POST /api/products ΓÇö create
+      Γ£à [200] PUT /api/products/:id ΓÇö update
+      Γ£à [404] PUT /api/products/:id ΓÇö not found ΓåÆ 404
+      Γ£à [200] DELETE /api/products/:id ΓÇö delete
+      Γ£à [404] DELETE /api/products/:id ΓÇö not found ΓåÆ 404
+
+  Γ£à PLANS ΓÇö 3/3
+      Γ£à [200] GET /api/plans ΓÇö public
+      Γ£à [400] POST /api/plans ΓÇö missing fields ΓåÆ 400
+      Γ£à [201] POST /api/plans ΓÇö create
+
+  Γ£à SUBSCRIPTIONS ΓÇö 7/7
+      Γ£à [400] POST /api/subscriptions ΓÇö missing fields ΓåÆ 400
+      Γ£à [404] POST /api/subscriptions ΓÇö bad userId ΓåÆ 404
+      Γ£à [404] POST /api/subscriptions ΓÇö bad planId ΓåÆ 404
+      Γ£à [201] POST /api/subscriptions ΓÇö create + auto-invoice
+      Γ£à [200] GET /api/subscriptions ΓÇö list
+      Γ£à [200] PATCH /api/subscriptions/:id/cancel
+      Γ£à [400] PATCH cancel already-cancelled ΓåÆ 400
+
+  Γ£à INVOICES ΓÇö 3/3
+      Γ£à [200] GET /api/invoices ΓÇö list
+      Γ£à [200] GET /api/invoices/:id ΓÇö by ID (Vraj)
+      Γ£à [404] GET /api/invoices/:id ΓÇö not found ΓåÆ 404
+
+  Γ£à PAYMENTS ΓÇö 5/5
+      Γ£à [200] GET /api/payments ΓÇö list (Vraj)
+      Γ£à [400] POST /api/payments ΓÇö missing fields ΓåÆ 400
+      Γ£à [404] POST /api/payments ΓÇö bad invoiceId ΓåÆ 404
+      Γ£à [201] POST /api/payments ΓÇö create + marks invoice Paid
+      Γ£à [400] POST /api/payments ΓÇö already paid ΓåÆ 400 (Vraj guard)
+
+  Γ£à DASHBOARD ΓÇö 3/3
+      Γ£à [200] GET /api/dashboard ΓÇö stats
+      Γ£à [200] GET /api/dashboard/users ΓÇö user list
+      Γ£à [401] GET /api/dashboard ΓÇö no token ΓåÆ 401
+
+  Γ£à TAXES ΓÇö 5/5
+      Γ£à [200] GET /api/taxes ΓÇö public list
+      Γ£à [400] POST /api/taxes ΓÇö missing percentage ΓåÆ 400
+      Γ£à [201] POST /api/taxes ΓÇö create
+      Γ£à [200] PUT /api/taxes/:id ΓÇö update
+      Γ£à [200] DELETE /api/taxes/:id ΓÇö delete
+
+  Γ£à DISCOUNTS ΓÇö 6/6
+      Γ£à [200] GET /api/discounts ΓÇö public list
+      Γ£à [400] POST /api/discounts ΓÇö value > 100 ΓåÆ 400
+      Γ£à [400] POST /api/discounts ΓÇö invalid type ΓåÆ 400
+      Γ£à [201] POST /api/discounts ΓÇö create
+      Γ£à [200] PUT /api/discounts/:id ΓÇö update
+      Γ£à [200] DELETE /api/discounts/:id ΓÇö delete
+
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  TOTAL: 48/48 tests passing
+  ≡ƒÄë ALL TESTS PASSED ΓÇö Backend is production-ready!
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+

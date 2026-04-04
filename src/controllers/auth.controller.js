@@ -9,6 +9,10 @@ const signup = async (req, res) => {
     const { name, email, password } = req.body;
     if (!name || !email || !password)
       return sendError(res, 400, 'All fields are required.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return sendError(res, 400, 'Invalid email format.');
+    if (password.length < 6)
+      return sendError(res, 400, 'Password must be at least 6 characters.');
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) return sendError(res, 400, 'Email already in use.');
@@ -49,7 +53,7 @@ const login = async (req, res) => {
     const token = jwt.sign(
       { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
-      { expiresIn: '7d' }
+      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
     res.status(200).json({
