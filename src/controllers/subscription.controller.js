@@ -8,6 +8,7 @@ const getSubscriptions = async (req, res) => {
       include: {
         user: { select: { id: true, name: true, email: true, role: true } },
         plan: true,
+        invoices: true,
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -44,12 +45,48 @@ const createSubscription = async (req, res) => {
       },
     });
 
-    // TODO: Vraj will add invoice generation here
+    // Auto-generate invoice for this subscription
+    const invoice = await prisma.invoice.create({
+      data: {
+        subscriptionId: subscription.id,
+        totalAmount: plan.price,
+        status: 'Pending',
+      },
+    });
 
-    res.status(201).json({ data: subscription, message: 'Subscription created successfully' });
+    res.status(201).json({
+      data: { ...subscription, invoice },
+      message: 'Subscription created successfully',
+    });
   } catch (err) {
     sendError(res, 500, 'Server error', err);
   }
 };
 
-module.exports = { getSubscriptions, createSubscription };
+// PATCH /api/subscriptions/:id/cancel — protected
+const cancelSubscription = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const existing = await prisma.subscription.findUnique({ where: { id } });
+    if (!existing) return sendError(res, 404, 'Subscription not found.');
+    if (existing.status === 'cancelled')
+      return sendError(res, 400, 'Subscription is already cancelled.');
+
+    const subscription = await prisma.subscription.update({
+      where: { id },
+      data: { status: 'cancelled' },
+      include: {
+        user: { select: { id: true, name: true, email: true } },
+        plan: true,
+      },
+    });
+
+    res.status(200).json({ data: subscription, message: 'Subscription cancelled successfully' });
+  } catch (err) {
+    if (err.code === 'P2025') return sendError(res, 404, 'Subscription not found');
+    sendError(res, 500, 'Server error', err);
+  }
+};
+
+module.exports = { getSubscriptions, createSubscription, cancelSubscription };

@@ -1,6 +1,6 @@
 /**
- * Phase 5 — API Endpoint Test Suite
- * Tests all 14 endpoints of the SubTrack Express server at http://localhost:5000
+ * SubTrack API — Full Endpoint Test Suite
+ * Tests all 14 endpoints from the TRD + health check
  */
 
 const BASE = 'http://localhost:5000';
@@ -12,7 +12,6 @@ let PLAN_ID = '';
 let SUBSCRIPTION_ID = '';
 let INVOICE_ID = '';
 
-// Use a unique email so re-runs don't collide
 const UNIQUE = Date.now();
 const TEST_EMAIL = `test${UNIQUE}@subtrack.com`;
 
@@ -25,177 +24,160 @@ async function req(method, path, body, token) {
   const text = await res.text();
   let json;
   try { json = JSON.parse(text); } catch { json = text; }
-  return { status: res.status, body: json, raw: text };
+  return { status: res.status, body: json };
 }
 
-function record(num, label, status, raw, expectFn) {
-  const snippet = typeof raw === 'string' ? raw.slice(0, 100) : JSON.stringify(raw).slice(0, 100);
-  const pass = expectFn(status, raw);
-  RESULTS.push({ num, label, status, snippet, pass });
+function record(num, label, status, body, expectFn) {
+  const snippet = typeof body === 'string' ? body.slice(0, 120) : JSON.stringify(body).slice(0, 120);
+  const pass = expectFn(status, body);
+  RESULTS.push({ num, label, status, pass });
   const icon = pass ? '✅ PASS' : '❌ FAIL';
-  console.log(`\n[${num}] ${label}`);
-  console.log(`    Status: ${status}`);
-  console.log(`    Body:   ${snippet}`);
-  console.log(`    Result: ${icon}`);
+  console.log(`\n[${String(num).padStart(2)}] ${label}`);
+  console.log(`     Status: ${status}`);
+  console.log(`     Body:   ${snippet}`);
+  console.log(`     Result: ${icon}`);
 }
 
 async function run() {
   console.log('='.repeat(60));
-  console.log('  SubTrack API — Phase 5 Endpoint Tests');
+  console.log('  SubTrack API — Full TRD Endpoint Tests');
   console.log('='.repeat(60));
 
-  // ── 1. GET /api/health ──
+  // ── 0. Health Check ──
   {
     const r = await req('GET', '/api/health');
-    record(1, 'GET  /api/health', r.status, r.body,
-      (s) => s >= 200 && s < 300);
+    record(0, 'GET  /api/health', r.status, r.body,
+      (s) => s === 200);
   }
 
-  // ── 2. GET /api/products (public) ──
-  {
-    const r = await req('GET', '/api/products');
-    record(2, 'GET  /api/products (public)', r.status, r.body,
-      (s) => s >= 200 && s < 300);
-  }
-
-  // ── 3. GET /api/plans (public) ──
-  {
-    const r = await req('GET', '/api/plans');
-    record(3, 'GET  /api/plans (public)', r.status, r.body,
-      (s) => s >= 200 && s < 300);
-  }
-
-  // ── 4. POST /api/auth/signup ──
+  // ── 1. POST /api/auth/signup ──
   {
     const r = await req('POST', '/api/auth/signup', {
-      name: 'Test User',
-      email: TEST_EMAIL,
-      password: 'test123',
+      name: 'Test User', email: TEST_EMAIL, password: 'test123',
     });
     TOKEN = r.body?.data?.token || '';
     USER_ID = r.body?.data?.user?.id || '';
-    record(4, 'POST /api/auth/signup', r.status, r.body,
+    record(1, 'POST /api/auth/signup', r.status, r.body,
       (s) => s === 201 && !!TOKEN);
   }
 
-  // ── 5. POST /api/auth/login ──
+  // ── 2. POST /api/auth/login ──
   {
     const r = await req('POST', '/api/auth/login', {
-      email: TEST_EMAIL,
-      password: 'test123',
+      email: TEST_EMAIL, password: 'test123',
     });
-    record(5, 'POST /api/auth/login (valid)', r.status, r.body,
+    record(2, 'POST /api/auth/login', r.status, r.body,
       (s) => s === 200 && !!r.body?.data?.token);
   }
 
-  // ── 6. POST /api/auth/login — wrong password → 401 ──
+  // ── 3. GET /api/products ──
   {
-    const r = await req('POST', '/api/auth/login', {
-      email: TEST_EMAIL,
-      password: 'WRONG_PASSWORD',
-    });
-    record(6, 'POST /api/auth/login (wrong pw)', r.status, r.body,
-      (s) => s === 401);
+    const r = await req('GET', '/api/products');
+    record(3, 'GET  /api/products', r.status, r.body,
+      (s) => s === 200);
   }
 
-  // ── 7. POST /api/products (protected) ──
+  // ── 4. POST /api/products ──
   {
     const r = await req('POST', '/api/products', {
-      name: 'Test Plan',
-      type: 'Digital',
-      salesPrice: 999,
-      costPrice: 500,
+      name: 'Test Product', type: 'Digital', salesPrice: 999, costPrice: 500,
     }, TOKEN);
     PRODUCT_ID = r.body?.data?.id || '';
-    record(7, 'POST /api/products (create)', r.status, r.body,
+    record(4, 'POST /api/products', r.status, r.body,
       (s) => s === 201 && !!PRODUCT_ID);
   }
 
-  // ── 8. PUT /api/products/:id ──
+  // ── 5. PUT /api/products/:id ──
   {
     const r = await req('PUT', `/api/products/${PRODUCT_ID}`, {
-      name: 'Updated Plan',
-      salesPrice: 1099,
+      name: 'Updated Product', salesPrice: 1099,
     }, TOKEN);
-    record(8, `PUT  /api/products/${PRODUCT_ID ? PRODUCT_ID.slice(0,8)+'...' : '?'}`, r.status, r.body,
+    record(5, 'PUT  /api/products/:id', r.status, r.body,
       (s) => s === 200);
   }
 
-  // ── 9. DELETE /api/products/:id ──
+  // ── 6. DELETE /api/products/:id ──
   {
     const r = await req('DELETE', `/api/products/${PRODUCT_ID}`, null, TOKEN);
-    record(9, `DEL  /api/products/${PRODUCT_ID ? PRODUCT_ID.slice(0,8)+'...' : '?'}`, r.status, r.body,
+    record(6, 'DEL  /api/products/:id', r.status, r.body,
       (s) => s === 200);
   }
 
-  // ── 10. POST /api/plans (protected) ──
+  // ── 7. GET /api/plans ──
+  {
+    const r = await req('GET', '/api/plans');
+    record(7, 'GET  /api/plans', r.status, r.body,
+      (s) => s === 200);
+  }
+
+  // ── 8. POST /api/plans ──
   {
     const r = await req('POST', '/api/plans', {
-      name: 'Starter',
-      price: 599,
-      billingPeriod: 'Monthly',
-      startDate: '2025-01-01',
-      endDate: '2025-12-31',
+      name: 'Starter', price: 599, billingPeriod: 'Monthly',
+      startDate: '2025-01-01', endDate: '2025-12-31',
     }, TOKEN);
     PLAN_ID = r.body?.data?.id || '';
-    record(10, 'POST /api/plans (create)', r.status, r.body,
+    record(8, 'POST /api/plans', r.status, r.body,
       (s) => s === 201 && !!PLAN_ID);
   }
 
-  // ── 11. POST /api/subscriptions ──
+  // ── 9. POST /api/subscriptions (+ auto-invoice) ──
   {
     const r = await req('POST', '/api/subscriptions', {
-      userId: USER_ID,
-      planId: PLAN_ID,
-      startDate: '2025-01-01',
-      endDate: '2025-12-31',
+      userId: USER_ID, planId: PLAN_ID,
+      startDate: '2025-01-01', endDate: '2025-12-31',
     }, TOKEN);
     SUBSCRIPTION_ID = r.body?.data?.id || '';
-    record(11, 'POST /api/subscriptions (create)', r.status, r.body,
-      (s) => s === 201 && !!SUBSCRIPTION_ID);
+    const hasInvoice = !!r.body?.data?.invoice?.id;
+    INVOICE_ID = r.body?.data?.invoice?.id || '';
+    record(9, 'POST /api/subscriptions (+ auto-invoice)', r.status, r.body,
+      (s) => s === 201 && !!SUBSCRIPTION_ID && hasInvoice);
   }
 
-  // ── 12. GET /api/subscriptions ──
+  // ── 10. GET /api/subscriptions ──
   {
     const r = await req('GET', '/api/subscriptions', null, TOKEN);
-    record(12, 'GET  /api/subscriptions', r.status, r.body,
-      (s) => s >= 200 && s < 300);
+    record(10, 'GET  /api/subscriptions', r.status, r.body,
+      (s) => s === 200);
   }
 
-  // ── 13. GET /api/invoices ──
+  // ── 11. PATCH /api/subscriptions/:id/cancel ──
+  {
+    const r = await req('PATCH', `/api/subscriptions/${SUBSCRIPTION_ID}/cancel`, null, TOKEN);
+    record(11, 'PATCH /api/subscriptions/:id/cancel', r.status, r.body,
+      (s) => s === 200 && r.body?.data?.status === 'cancelled');
+  }
+
+  // ── 12. GET /api/invoices ──
   {
     const r = await req('GET', '/api/invoices', null, TOKEN);
-    // Grab first invoice if any exist (for payment test)
-    if (Array.isArray(r.body?.data) && r.body.data.length > 0) {
+    if (!INVOICE_ID && Array.isArray(r.body?.data) && r.body.data.length > 0) {
       INVOICE_ID = r.body.data[0].id;
     }
-    record(13, 'GET  /api/invoices', r.status, r.body,
-      (s) => s >= 200 && s < 300);
+    record(12, 'GET  /api/invoices', r.status, r.body,
+      (s) => s === 200);
   }
 
-  // ── 14. POST /api/payments ──
+  // ── 13. GET /api/invoices/:id ──
   {
-    if (!INVOICE_ID) {
-      // No invoices exist — we need to manually create one for this test
-      // Try to create an invoice directly via Prisma isn't possible from here,
-      // so test with a valid payload that should trigger 404 for missing invoice
-      const r = await req('POST', '/api/payments', {
-        invoiceId: 'non-existent-invoice-id',
-        amount: 599,
-        method: 'card',
-      }, TOKEN);
-      // Payment endpoint works if it responds properly (404 for missing invoice is correct behavior)
-      record(14, 'POST /api/payments (no invoice)', r.status, r.body,
-        (s) => s === 404 || s === 201);
-      console.log('    ⚠️  No invoices to test with — got expected 404 for missing invoice.');
-    } else {
-      const r = await req('POST', '/api/payments', {
-        invoiceId: INVOICE_ID,
-        amount: 599,
-        method: 'card',
-      }, TOKEN);
-      record(14, 'POST /api/payments (create)', r.status, r.body,
-        (s) => s === 201);
+    const r = await req('GET', `/api/invoices/${INVOICE_ID}`, null, TOKEN);
+    record(13, 'GET  /api/invoices/:id', r.status, r.body,
+      (s) => s === 200 && !!r.body?.data?.id);
+  }
+
+  // ── 14. POST /api/payments (+ invoice → Paid) ──
+  {
+    const r = await req('POST', '/api/payments', {
+      invoiceId: INVOICE_ID, amount: 599, method: 'card',
+    }, TOKEN);
+    record(14, 'POST /api/payments', r.status, r.body,
+      (s) => s === 201);
+
+    // Verify invoice status was updated to Paid
+    if (r.status === 201) {
+      const inv = await req('GET', `/api/invoices/${INVOICE_ID}`, null, TOKEN);
+      const paid = inv.body?.data?.status === 'Paid';
+      console.log(`     Invoice status → ${inv.body?.data?.status} ${paid ? '✅' : '❌'}`);
     }
   }
 

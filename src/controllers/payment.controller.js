@@ -15,7 +15,11 @@ const createPayment = async (req, res) => {
       data: { invoiceId, amount: parseFloat(amount), method },
     });
 
-    // TODO: Vraj will update invoice status to Paid here
+    // Update invoice status to Paid
+    await prisma.invoice.update({
+      where: { id: invoiceId },
+      data: { status: 'Paid' },
+    });
 
     res.status(201).json({ data: payment, message: 'Payment recorded successfully' });
   } catch (err) {

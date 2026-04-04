@@ -255,12 +255,12 @@ All success responses:
 - [x] API surface plan (14 endpoints)
 
 ### Phase 2 — Build
-- [ ] Step 03: Generate `schema.prisma`, run `prisma migrate`
-- [ ] Step 04: Auth routes (`/signup`, `/login`) with bcrypt + JWT
-- [ ] Step 05: CRUD routes (Products, Plans, Subscriptions, Invoices, Payments)
+- [x] Step 03: Generate `schema.prisma`, run `prisma migrate`
+- [x] Step 04: Auth routes (`/signup`, `/login`) with bcrypt + JWT
+- [x] Step 05: CRUD routes (Products, Plans, Subscriptions, Invoices, Payments)
 
 ### Phase 3 — Test & Push
-- [ ] Step 06: Test with curl / Postman, validate all 14 endpoints
+- [x] Step 06: Test with curl / Postman, validate all 14 endpoints
 - [ ] Step 07: Push `backend` branch → create PR for team merge
 
 ---
