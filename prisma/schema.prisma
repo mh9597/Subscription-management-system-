@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  password      String
+  role          String         @default("user")
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  name       String
+  type       String
+  salesPrice Float
+  costPrice  Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Plan {
+  id            String         @id @default(uuid())
+  name          String
+  price         Float
+  billingPeriod String
+  startDate     DateTime
+  endDate       DateTime
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Subscription {
+  id                 String    @id @default(uuid())
+  subscriptionNumber String    @unique @default(cuid())
+  userId             String
+  planId             String
+  startDate          DateTime
+  endDate            DateTime
+  status             String    @default("active")
+  user               User      @relation(fields: [userId], references: [id])
+  plan               Plan      @relation(fields: [planId], references: [id])
+  invoices           Invoice[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Invoice {
+  id             String       @id @default(uuid())
+  subscriptionId String
+  totalAmount    Float
+  status         String       @default("Draft")
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id])
+  payments       Payment[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Payment {
+  id          String   @id @default(uuid())
+  invoiceId   String
+  amount      Float
+  paymentDate DateTime @default(now())
+  method      String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Discount {
+  id          String   @id @default(uuid())
+  type        String
+  value       Float
+  startDate   DateTime
+  endDate     DateTime
+  minPurchase Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Tax {
+  id         String   @id @default(uuid())
+  name       String
+  percentage Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
