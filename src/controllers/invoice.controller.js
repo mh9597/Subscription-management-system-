@@ -22,7 +22,7 @@ const getInvoices = async (req, res) => {
   }
 };
 
-// GET /api/invoices/:id — protected
+// GET /api/invoices/:id — protected (from Vraj)
 const getInvoiceById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -46,4 +46,3 @@ const getInvoiceById = async (req, res) => {
 };
 
 module.exports = { getInvoices, getInvoiceById };
-

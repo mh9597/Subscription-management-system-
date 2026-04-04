@@ -20,6 +20,9 @@ app.use('/api/plans', require('./src/routes/plan.routes'));
 app.use('/api/subscriptions', require('./src/routes/subscription.routes'));
 app.use('/api/invoices', require('./src/routes/invoice.routes'));
 app.use('/api/payments', require('./src/routes/payment.routes'));
+app.use('/api/dashboard', require('./src/routes/dashboard.routes'));  // Vraj
+app.use('/api/discounts', require('./src/routes/discount.routes'));   // Vraj
+app.use('/api/taxes', require('./src/routes/tax.routes'));            // Vraj
 
 // 404 handler
 app.use((req, res) => {

@@ -1,7 +1,8 @@
 const router = require('express').Router();
 const auth = require('../middleware/auth.middleware');
-const { createPayment } = require('../controllers/payment.controller');
+const { getPayments, createPayment } = require('../controllers/payment.controller');
 
-router.post('/', auth, createPayment);  // protected
+router.get('/', auth, getPayments);    // GET all payments (from Vraj)
+router.post('/', auth, createPayment); // POST create payment
 
 module.exports = router;
