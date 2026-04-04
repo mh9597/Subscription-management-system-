@@ -5,7 +5,7 @@ const authMiddleware = (req, res, next) => {
   const token = authHeader && authHeader.split(' ')[1]; // Bearer <token>
 
   if (!token) {
-    return res.status(401).json({ message: 'Access denied. No token provided.' });
+    return res.status(401).json({ data: null, message: 'Unauthorized' });
   }
 
   try {
@@ -13,7 +13,7 @@ const authMiddleware = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (err) {
-    return res.status(403).json({ message: 'Invalid or expired token.' });
+    return res.status(401).json({ data: null, message: 'Unauthorized' });
   }
 };
 

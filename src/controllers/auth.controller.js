@@ -1,16 +1,17 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const prisma = require('../config/prisma');
+const prisma = require('../config/db');
+const { sendError } = require('../config/errorHelper');
 
 // POST /api/auth/signup
 const signup = async (req, res) => {
   try {
     const { name, email, password } = req.body;
     if (!name || !email || !password)
-      return res.status(400).json({ message: 'All fields are required.' });
+      return sendError(res, 400, 'All fields are required.');
 
     const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) return res.status(409).json({ message: 'Email already in use.' });
+    if (existing) return sendError(res, 400, 'Email already in use.');
 
     const hashed = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
@@ -18,14 +19,17 @@ const signup = async (req, res) => {
     });
 
     const token = jwt.sign(
-      { userId: user.id, role: user.role },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
-      { expiresIn: '24h' }
+      { expiresIn: '7d' }
     );
 
-    res.status(201).json({ data: { token, user: { id: user.id, name: user.name, email: user.email, role: user.role } }, message: 'OK' });
+    res.status(201).json({
+      data: { token, user: { id: user.id, name: user.name, email: user.email, role: user.role } },
+      message: 'Signup successful',
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Signup failed', error: err.message });
+    sendError(res, 500, 'Server error', err);
   }
 };
 
@@ -34,23 +38,26 @@ const login = async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password)
-      return res.status(400).json({ message: 'Email and password are required.' });
+      return sendError(res, 400, 'Email and password are required.');
 
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return res.status(404).json({ message: 'User not found.' });
+    if (!user) return sendError(res, 404, 'User not found.');
 
     const valid = await bcrypt.compare(password, user.password);
-    if (!valid) return res.status(401).json({ message: 'Invalid credentials.' });
+    if (!valid) return sendError(res, 401, 'Invalid credentials.');
 
     const token = jwt.sign(
-      { userId: user.id, role: user.role },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
-      { expiresIn: '24h' }
+      { expiresIn: '7d' }
     );
 
-    res.status(200).json({ data: { token, user: { id: user.id, name: user.name, email: user.email, role: user.role } }, message: 'OK' });
+    res.status(200).json({
+      data: { token, user: { id: user.id, name: user.name, email: user.email, role: user.role } },
+      message: 'Login successful',
+    });
   } catch (err) {
-    res.status(500).json({ message: 'Login failed', error: err.message });
+    sendError(res, 500, 'Server error', err);
   }
 };
 

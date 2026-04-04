@@ -1,67 +1,55 @@
-const prisma = require('../config/prisma');
+const prisma = require('../config/db');
+const { sendError } = require('../config/errorHelper');
 
+// GET /api/subscriptions — protected
 const getSubscriptions = async (req, res) => {
   try {
     const subscriptions = await prisma.subscription.findMany({
-      where: { userId: req.user.userId },
-      include: { plan: { include: { product: true } }, invoices: true },
+      include: {
+        user: { select: { id: true, name: true, email: true, role: true } },
+        plan: true,
+      },
+      orderBy: { createdAt: 'desc' },
     });
-    res.status(200).json({ data: subscriptions, message: 'OK' });
+    res.status(200).json({ data: subscriptions, message: 'Subscriptions fetched successfully' });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch subscriptions', error: err.message });
+    sendError(res, 500, 'Server error', err);
   }
 };
 
+// POST /api/subscriptions — protected
 const createSubscription = async (req, res) => {
   try {
-    const { planId } = req.body;
-    if (!planId) return res.status(400).json({ message: 'planId is required.' });
+    const { userId, planId, startDate, endDate } = req.body;
+    if (!userId || !planId || !startDate || !endDate)
+      return sendError(res, 400, 'userId, planId, startDate and endDate are required.');
+
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+    if (!user) return sendError(res, 404, 'User not found.');
 
     const plan = await prisma.plan.findUnique({ where: { id: planId } });
-    if (!plan) return res.status(404).json({ message: 'Plan not found.' });
-
-    const startDate = new Date();
-    const endDate = new Date();
-    endDate.setMonth(endDate.getMonth() + (plan.billingCycle === 'ANNUAL' ? 12 : 1));
+    if (!plan) return sendError(res, 404, 'Plan not found.');
 
     const subscription = await prisma.subscription.create({
       data: {
-        userId: req.user.userId,
+        userId,
         planId,
-        startDate,
-        endDate,
-        status: 'ACTIVE',
-        // Auto-create invoice
-        invoices: {
-          create: {
-            amount: plan.price,
-            tax: 0,
-            total: plan.price,
-            status: 'PENDING',
-            dueDate: endDate,
-          },
-        },
+        startDate: new Date(startDate),
+        endDate: new Date(endDate),
+        status: 'active',
       },
-      include: { invoices: true },
+      include: {
+        user: { select: { id: true, name: true, email: true } },
+        plan: true,
+      },
     });
 
-    res.status(201).json({ data: subscription, message: 'OK' });
+    // TODO: Vraj will add invoice generation here
+
+    res.status(201).json({ data: subscription, message: 'Subscription created successfully' });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to create subscription', error: err.message });
+    sendError(res, 500, 'Server error', err);
   }
 };
 
-const cancelSubscription = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const subscription = await prisma.subscription.update({
-      where: { id },
-      data: { status: 'CANCELLED' },
-    });
-    res.status(200).json({ data: subscription, message: 'Subscription cancelled.' });
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to cancel subscription', error: err.message });
-  }
-};
-
-module.exports = { getSubscriptions, createSubscription, cancelSubscription };
+module.exports = { getSubscriptions, createSubscription };

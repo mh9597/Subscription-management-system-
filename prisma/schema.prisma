@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,170 +7,91 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ─────────────────────────────────────────────
-// Enums
-// ─────────────────────────────────────────────
-
-enum Role {
-  ADMIN
-  CUSTOMER
-}
-
-enum BillingCycle {
-  MONTHLY
-  ANNUAL
-}
-
-enum SubscriptionStatus {
-  ACTIVE
-  CANCELLED
-  EXPIRED
-}
-
-enum InvoiceStatus {
-  PENDING
-  PAID
-  OVERDUE
-}
-
-enum PaymentStatus {
-  SUCCESS
-  FAILED
-}
-
-// ─────────────────────────────────────────────
-// Table 1: User
-// ─────────────────────────────────────────────
-
 model User {
-  id            String         @id @default(cuid())
+  id            String         @id @default(uuid())
   name          String
   email         String         @unique
   password      String
-  role          Role           @default(CUSTOMER)
+  role          String         @default("user")
+  subscriptions Subscription[]
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
-
-  subscriptions Subscription[]
-  auditLogs     AuditLog[]
 }
-
-// ─────────────────────────────────────────────
-// Table 2: Category
-// ─────────────────────────────────────────────
-
-model Category {
-  id        String    @id @default(cuid())
-  name      String    @unique
-  createdAt DateTime  @default(now())
-
-  products  Product[]
-}
-
-// ─────────────────────────────────────────────
-// Table 3: Product
-// ─────────────────────────────────────────────
 
 model Product {
-  id          String    @id @default(cuid())
-  name        String
-  description String?
-  category    String
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  categoryId  String?
-  cat         Category? @relation(fields: [categoryId], references: [id])
-  plans       Plan[]
+  id         String   @id @default(uuid())
+  name       String
+  type       String
+  salesPrice Float
+  costPrice  Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
-
-// ─────────────────────────────────────────────
-// Table 4: Plan
-// ─────────────────────────────────────────────
 
 model Plan {
-  id           String       @id @default(cuid())
-  name         String
-  price        Float
-  billingCycle BillingCycle
-  features     String[]
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-
-  productId    String
-  product      Product      @relation(fields: [productId], references: [id])
-
+  id            String         @id @default(uuid())
+  name          String
+  price         Float
+  billingPeriod String
+  startDate     DateTime
+  endDate       DateTime
   subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 }
-
-// ─────────────────────────────────────────────
-// Table 5: Subscription
-// ─────────────────────────────────────────────
 
 model Subscription {
-  id        String             @id @default(cuid())
-  startDate DateTime
-  endDate   DateTime
-  status    SubscriptionStatus @default(ACTIVE)
-  createdAt DateTime           @default(now())
-  updatedAt DateTime           @updatedAt
-
-  userId    String
-  user      User               @relation(fields: [userId], references: [id])
-
-  planId    String
-  plan      Plan               @relation(fields: [planId], references: [id])
-
-  invoices  Invoice[]
+  id                 String    @id @default(uuid())
+  subscriptionNumber String    @unique @default(cuid())
+  userId             String
+  planId             String
+  startDate          DateTime
+  endDate            DateTime
+  status             String    @default("active")
+  user               User      @relation(fields: [userId], references: [id])
+  plan               Plan      @relation(fields: [planId], references: [id])
+  invoices           Invoice[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 }
-
-// ─────────────────────────────────────────────
-// Table 6: Invoice
-// ─────────────────────────────────────────────
 
 model Invoice {
-  id             String        @id @default(cuid())
-  amount         Float
-  tax            Float         @default(0)
-  total          Float
-  status         InvoiceStatus @default(PENDING)
-  dueDate        DateTime
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-
+  id             String       @id @default(uuid())
   subscriptionId String
-  subscription   Subscription  @relation(fields: [subscriptionId], references: [id])
-
+  totalAmount    Float
+  status         String       @default("Draft")
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id])
   payments       Payment[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 }
-
-// ─────────────────────────────────────────────
-// Table 7: Payment
-// ─────────────────────────────────────────────
 
 model Payment {
-  id        String        @id @default(cuid())
-  amount    Float
-  method    String
-  status    PaymentStatus @default(SUCCESS)
-  paidAt    DateTime
-  createdAt DateTime      @default(now())
-
-  invoiceId String
-  invoice   Invoice       @relation(fields: [invoiceId], references: [id])
+  id          String   @id @default(uuid())
+  invoiceId   String
+  amount      Float
+  paymentDate DateTime @default(now())
+  method      String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
-// ─────────────────────────────────────────────
-// Table 8: AuditLog
-// ─────────────────────────────────────────────
+model Discount {
+  id          String   @id @default(uuid())
+  type        String
+  value       Float
+  startDate   DateTime
+  endDate     DateTime
+  minPurchase Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
 
-model AuditLog {
-  id        String   @id @default(cuid())
-  action    String
-  entity    String
-  entityId  String
-  createdAt DateTime @default(now())
-
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
+model Tax {
+  id         String   @id @default(uuid())
+  name       String
+  percentage Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }

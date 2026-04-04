@@ -1,28 +1,25 @@
-const prisma = require('../config/prisma');
+const prisma = require('../config/db');
+const { sendError } = require('../config/errorHelper');
 
+// GET /api/invoices — protected
 const getInvoices = async (req, res) => {
   try {
     const invoices = await prisma.invoice.findMany({
-      where: { subscription: { userId: req.user.userId } },
-      include: { subscription: { include: { plan: true } }, payments: true },
+      include: {
+        subscription: {
+          include: {
+            user: { select: { id: true, name: true, email: true } },
+            plan: true,
+          },
+        },
+        payments: true,
+      },
+      orderBy: { createdAt: 'desc' },
     });
-    res.status(200).json({ data: invoices, message: 'OK' });
+    res.status(200).json({ data: invoices, message: 'Invoices fetched successfully' });
   } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch invoices', error: err.message });
+    sendError(res, 500, 'Server error', err);
   }
 };
 
-const getInvoiceById = async (req, res) => {
-  try {
-    const invoice = await prisma.invoice.findUnique({
-      where: { id: req.params.id },
-      include: { payments: true, subscription: { include: { plan: true } } },
-    });
-    if (!invoice) return res.status(404).json({ message: 'Invoice not found.' });
-    res.status(200).json({ data: invoice, message: 'OK' });
-  } catch (err) {
-    res.status(500).json({ message: 'Failed to fetch invoice', error: err.message });
-  }
-};
-
-module.exports = { getInvoices, getInvoiceById };
+module.exports = { getInvoices };
