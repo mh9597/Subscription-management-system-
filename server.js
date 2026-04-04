@@ -32,10 +32,10 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 // ── Rate limiting ─────────────────────────────────────────
-// Auth endpoints: 10 attempts per 15 min (brute-force protection)
+// Auth endpoints: 20 attempts per 15 min (brute-force protection)
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 10,
+  max: 20,
   standardHeaders: true,
   legacyHeaders: false,
   message: { data: null, message: 'Too many attempts. Try again in 15 minutes.' },
