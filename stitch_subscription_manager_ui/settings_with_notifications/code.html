@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | Luminous Obsidian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#353534",
+                        "primary-container": "#ff5722",
+                        "on-secondary-container": "#c0acff",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary": "#86cfff",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed": "#e8deff",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "inverse-primary": "#b02f00",
+                        "on-tertiary": "#00344c",
+                        "primary-fixed": "#ffdbd1",
+                        "tertiary-fixed": "#c8e6ff",
+                        "surface": "#131313",
+                        "on-surface-variant": "#e4beb4",
+                        "on-secondary-fixed-variant": "#4f00d0",
+                        "tertiary-fixed-dim": "#86cfff",
+                        "secondary-fixed-dim": "#cdbdff",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-tertiary-container": "#002d43",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#20005f",
+                        "surface-tint": "#ffb5a0",
+                        "tertiary-container": "#019ad8",
+                        "secondary": "#cdbdff",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#862200",
+                        "on-primary-fixed": "#3b0900",
+                        "on-background": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "surface-container": "#201f1f",
+                        "primary": "#ffb5a0",
+                        "outline-variant": "#5b4039",
+                        "on-error": "#690005",
+                        "on-secondary": "#370096",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-primary": "#5f1500",
+                        "surface-bright": "#3a3939",
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "outline": "#ab8980",
+                        "on-primary-container": "#541200"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(28, 27, 27, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(91, 64, 57, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(91, 64, 57, 0.4);
+        }
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 87, 34, 0.08) 0%, rgba(13, 13, 13, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<div class="bg-glow top-[-200px] right-[-100px]"></div>
+<div class="bg-glow bottom-[-200px] left-[-100px]"></div>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-[#131313] border-r border-white/5 flex flex-col py-8 z-50 hidden md:flex">
+<div class="px-6 mb-10">
+<h1 class="text-lg font-bold text-white font-headline">Command Center</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-white/40 mt-1">Premium Tier</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-white/40 py-3 px-6 hover:text-white/80 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label text-sm uppercase tracking-widest">Dashboard</span>
+</div>
+<div class="text-white/40 py-3 px-6 hover:text-white/80 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+<span class="font-label text-sm uppercase tracking-widest">Subscriptions</span>
+</div>
+<div class="text-white/40 py-3 px-6 hover:text-white/80 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label text-sm uppercase tracking-widest">Analytics</span>
+</div>
+<div class="bg-gradient-to-r from-[#ff5722]/20 to-transparent text-[#ff5722] border-l-4 border-[#ff5722] py-3 px-6 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label text-sm uppercase tracking-widest">Settings</span>
+</div>
+<div class="text-white/40 py-3 px-6 hover:text-white/80 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label text-sm uppercase tracking-widest">Help</span>
+</div>
+</nav>
+<div class="mt-auto px-6 pt-6">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20 mb-8">
+<p class="text-xs text-white/60 mb-3">Optimize your flow</p>
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-3 rounded-xl transition-transform active:scale-95 text-xs uppercase tracking-wider">
+                    Upgrade Plan
+                </button>
+</div>
+<div class="text-white/40 py-3 hover:text-white/80 transition-all duration-200 cursor-pointer flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label text-sm uppercase tracking-widest">Sign Out</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- Top Navigation -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 h-16 bg-[#131313]/80 backdrop-blur-2xl flex justify-between items-center px-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] bg-gradient-to-b from-[#ffffff0d] to-transparent">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-white/40 text-sm" data-icon="search">search</span>
+<input class="w-full h-10 bg-surface-container-lowest border border-outline-variant/10 rounded-full pl-10 pr-4 text-sm focus:outline-none focus:border-primary/40 transition-all placeholder:text-white/20" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3 mr-4 hidden sm:flex">
+<span class="material-symbols-outlined text-white/60 hover:text-white cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-white/60 hover:text-white cursor-pointer transition-colors" data-icon="settings">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User profile" data-alt="close-up portrait of a professional woman with a minimalist aesthetic in a dark studio setting with soft amber backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCceC68UCJX3SiBUkDOUiP_AGiGiqJT13U3CiaX0srCq6NkUmqcRqHVQmp8UoLS_myw6V0BwHIwweJs2clKQgQJ3glHQhjgyHQQa_NG8GiLP-XzSeURlc1tDUKbGWk-TJRpYqPrx3YaybFUwmXulD6VZJhPk-Shp7IVFGYyJjoHmQ7F3M4hzg40Rd10z7BH0CKKSI65EIQqt4MV_Yoe12QF_5AFVOmJ0KMPzeJB5SLS7sgSPb_Gb2A-BlSOGGp7M1rIPagMK00bRlw"/>
+</div>
+</div>
+</header>
+<div class="pt-24 px-6 pb-12 max-w-6xl mx-auto">
+<header class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight font-headline text-white mb-2">Settings</h1>
+<p class="text-white/60 font-body">Manage your account configurations and system preferences.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Settings Sidebar Tabs -->
+<nav class="lg:col-span-3 space-y-1">
+<button class="w-full flex items-center gap-3 px-4 py-4 rounded-xl bg-white/5 text-primary border-l-2 border-primary transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-medium">Profile</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-white/40 hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-medium">Security</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-white/40 hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-medium">Notifications</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-white/40 hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-medium">Preferences</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-white/40 hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-medium">Billing</span>
+</button>
+</nav>
+<!-- Settings Content Content -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Profile Section -->
+<section class="glass-card rounded-2xl p-8">
+<h2 class="text-xl font-bold font-headline mb-8 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                            Profile Information
+                        </h2>
+<div class="flex flex-col md:flex-row gap-10 items-start">
+<div class="relative group">
+<div class="w-32 h-32 rounded-2xl overflow-hidden border-2 border-outline-variant/20 group-hover:border-primary/40 transition-all duration-300">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="cinematic close up of a stylized professional avatar in a futuristic dark environment with orange glowing accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCI6SxJqxSKTh3L6C5G7zt1brb85GibDcElanvgKjM8j1EXJgDj4H-YFw1r1BrAGNzIUeolJDg19PDEo9pFj5ygoW7dN4QB-zGRzgwMb9mUQKQx53mS_2VPy-jH793R5gg6vCqB5qeqhEImLJBoVviljlrKjy3EXn7XRsBk34lMorKs3L-K-1ZA3luWIqQ7bHkuJrMFFUAbfUo6OXP53-HKi-stIank_qO_fQk0C6eky2JSdGb-KbA24F4qZEAtzebEKEAL3z-BN4"/>
+</div>
+<button class="absolute -bottom-3 -right-3 w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="photo_camera">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/40 text-sm" type="text" value="Julian Obsidian"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/40 text-sm" type="email" value="julian@luminous.io"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Bio</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/40 text-sm" rows="3">Tech strategist and design enthusiast. Managing digital footprints across 12 platforms with Luminous.</textarea>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-xl font-bold transition-transform active:scale-95 hover:shadow-[0_0_20px_rgba(255,87,34,0.3)]">
+                                Update Profile
+                            </button>
+</div>
+</section>
+<!-- Security Section -->
+<section class="glass-card rounded-2xl p-8">
+<h2 class="text-xl font-bold font-headline mb-8 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                            Security &amp; Access
+                        </h2>
+<div class="space-y-8">
+<!-- Password Change -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+<div class="md:col-span-1">
+<h3 class="font-bold text-sm">Update Password</h3>
+<p class="text-xs text-white/40 mt-1">Ensure your account uses a long, random password to stay secure.</p>
+</div>
+<div class="md:col-span-2 flex justify-end">
+<button class="px-6 py-3 border border-outline-variant/20 rounded-xl text-sm font-medium hover:bg-white/5 transition-all">
+                                        Change Password
+                                    </button>
+</div>
+</div>
+<div class="h-px bg-white/5"></div>
+<!-- 2FA -->
+<div class="flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="vibration">vibration</span>
+</div>
+<div>
+<h3 class="font-bold text-sm">Two-Factor Authentication</h3>
+<p class="text-xs text-white/40 mt-1">Add an extra layer of security to your account.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="h-px bg-white/5"></div>
+<!-- Active Sessions -->
+<div>
+<h3 class="font-bold text-sm mb-4">Active Sessions</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/40" data-icon="laptop_mac">laptop_mac</span>
+<div>
+<p class="text-sm font-medium">MacBook Pro 16" • London, UK</p>
+<p class="text-[10px] text-primary uppercase tracking-wider font-bold">Current Session</p>
+</div>
+</div>
+<span class="text-xs text-white/20">Active Now</span>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-white/5 rounded-xl transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/40" data-icon="phone_iphone">phone_iphone</span>
+<div>
+<p class="text-sm font-medium">iPhone 15 Pro • Paris, FR</p>
+<p class="text-[10px] text-white/40">2 days ago</p>
+</div>
+</div>
+<button class="text-xs text-error/60 hover:text-error font-medium opacity-0 group-hover:opacity-100 transition-opacity">Revoke Access</button>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Notification Settings Section -->
+<section class="glass-card rounded-2xl p-8">
+<h2 class="text-xl font-bold font-headline mb-8 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+        Notification Settings
+    </h2>
+<div class="space-y-8">
+<!-- Email Notifications -->
+<div class="flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<h3 class="font-bold text-sm">Email Notifications</h3>
+<p class="text-xs text-white/40 mt-1">Receive updates and newsletters via email.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="h-px bg-white/5"></div>
+<!-- Push Notifications -->
+<div class="flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<h3 class="font-bold text-sm">Push Notifications</h3>
+<p class="text-xs text-white/40 mt-1">Get real-time alerts on your devices.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="h-px bg-white/5"></div>
+<!-- Billing Alerts -->
+<div class="flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="font-bold text-sm">Billing Alerts</h3>
+<p class="text-xs text-white/40 mt-1">Upcoming renewal reminders and payment status notifications.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Preferences Section -->
+<section class="glass-card rounded-2xl p-8">
+<h2 class="text-xl font-bold font-headline mb-8 flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                            App Preferences
+                        </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Theme Selection</label>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border border-primary/40 bg-primary/10">
+<span class="material-symbols-outlined text-primary" data-icon="dark_mode">dark_mode</span>
+<span class="text-[10px] uppercase font-bold">Obsidian</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border border-outline-variant/10 hover:border-white/20 transition-all">
+<span class="material-symbols-outlined text-white/40" data-icon="light_mode">light_mode</span>
+<span class="text-[10px] uppercase font-bold text-white/40">Ethereal</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-4 rounded-xl border border-outline-variant/10 hover:border-white/20 transition-all">
+<span class="material-symbols-outlined text-white/40" data-icon="settings_brightness">settings_brightness</span>
+<span class="text-[10px] uppercase font-bold text-white/40">System</span>
+</button>
+</div>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Language</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/40 text-sm text-white appearance-none">
+<option>English (UK)</option>
+<option>English (US)</option>
+<option>Français</option>
+<option>Deutsch</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-white/40">Currency Display</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/40 text-sm text-white appearance-none">
+<option>GBP (£)</option>
+<option>USD ($)</option>
+<option>EUR (€)</option>
+<option>JPY (¥)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-20 py-10 px-6 border-t border-white/5 max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="text-sm font-headline font-bold text-white">Luminous Obsidian</span>
+<span class="text-xs text-white/20">© 2024 Command Center v2.4.0</span>
+</div>
+<div class="flex gap-8 text-xs text-white/40">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">System Status</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

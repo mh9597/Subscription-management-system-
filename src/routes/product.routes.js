@@ -1,10 +1,12 @@
 const router = require('express').Router();
 const auth = require('../middleware/auth.middleware');
-const { getProducts, createProduct, updateProduct, deleteProduct } = require('../controllers/product.controller');
+const { requireRole } = require('../middleware/role.middleware');
+const { getProducts, getProductById, createProduct, updateProduct, deleteProduct } = require('../controllers/product.controller');
 
-router.get('/', getProducts);              // public
-router.post('/', auth, createProduct);     // protected
-router.put('/:id', auth, updateProduct);   // protected
-router.delete('/:id', auth, deleteProduct);// protected
+router.get('/', getProducts);               // GET  /api/products (public)
+router.get('/:id', getProductById);         // GET  /api/products/:id (public)
+router.post('/', auth, requireRole('admin', 'internal_user'), createProduct);      // POST /api/products (admin/internal_user)
+router.put('/:id', auth, requireRole('admin', 'internal_user'), updateProduct);    // PUT  /api/products/:id (admin/internal_user)
+router.delete('/:id', auth, requireRole('admin', 'internal_user'), deleteProduct); // DELETE /api/products/:id (admin/internal_user)
 
 module.exports = router;

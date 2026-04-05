@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminous Obsidian | Subscription Optimization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#2a1600",
+                    "surface-dim": "#0e0e0e",
+                    "surface-container-low": "#131313",
+                    "surface-bright": "#2c2c2c",
+                    "on-secondary-fixed": "#6c0034",
+                    "surface-container-high": "#1f2020",
+                    "secondary-fixed": "#ffc1d1",
+                    "on-secondary-container": "#fff5f6",
+                    "outline-variant": "#484848",
+                    "inverse-primary": "#ba2000",
+                    "secondary-fixed-dim": "#ffadc3",
+                    "error": "#ff716c",
+                    "secondary": "#ff6a9e",
+                    "primary-dim": "#ff7255",
+                    "tertiary-dim": "#e99210",
+                    "error-dim": "#d7383b",
+                    "tertiary": "#ffb152",
+                    "on-error": "#490006",
+                    "primary-container": "#ff775b",
+                    "surface-container-lowest": "#000000",
+                    "on-surface-variant": "#adaaaa",
+                    "on-primary-fixed-variant": "#5c0b00",
+                    "surface-variant": "#262626",
+                    "on-primary-fixed": "#000000",
+                    "secondary-container": "#ba005f",
+                    "background": "#0e0e0e",
+                    "primary": "#ff8f77",
+                    "tertiary-fixed": "#f99f22",
+                    "on-secondary-fixed-variant": "#a10051",
+                    "primary-fixed-dim": "#ff5c3c",
+                    "on-tertiary": "#593400",
+                    "tertiary-container": "#f99f22",
+                    "primary-fixed": "#ff775b",
+                    "on-primary-container": "#4b0700",
+                    "on-tertiary-fixed-variant": "#573300",
+                    "error-container": "#9f0519",
+                    "surface-container-highest": "#262626",
+                    "inverse-on-surface": "#565555",
+                    "surface": "#0e0e0e",
+                    "on-secondary": "#470020",
+                    "tertiary-fixed-dim": "#e99210",
+                    "on-primary": "#600c00",
+                    "inverse-surface": "#fcf9f8",
+                    "surface-container": "#191a1a",
+                    "secondary-dim": "#ff6a9e",
+                    "on-surface": "#ffffff",
+                    "on-background": "#ffffff",
+                    "surface-tint": "#ff8f77",
+                    "on-tertiary-container": "#4b2b00",
+                    "on-error-container": "#ffa8a3",
+                    "outline": "#767575"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a1412 100%);
+        }
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(24px);
+        }
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(255, 143, 119, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="text-on-surface bg-background min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-neutral-900/90 backdrop-blur-3xl font-['Plus_Jakarta_Sans'] tracking-wide shadow-[20px_0px_40px_rgba(0,0,0,0.4)] flex flex-col py-8 px-4 z-50">
+<div class="mb-10 px-4">
+<span class="text-xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">Luminous Obsidian</span>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mt-1">Premium Tier</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="text-sm font-medium">Subscriptions</span>
+</a>
+<!-- Active State: Comparison -->
+<a class="flex items-center gap-3 px-4 py-3 text-orange-400 border-l-4 border-orange-500 bg-neutral-800/50 transition-all scale-95 duration-200 rounded-r-xl" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="text-sm font-bold">Comparison</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-sm font-medium">Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-bold rounded-full text-sm shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add Subscription
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="w-full h-20 sticky top-0 z-40 flex justify-between items-center px-8 w-full bg-transparent backdrop-blur-md font-['Plus_Jakarta_Sans'] font-medium">
+<h1 class="text-2xl font-black text-white">Comparison</h1>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-surface-container-highest/60 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary w-64 placeholder:text-on-surface-variant transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-neutral-300 hover:text-orange-300 transition-colors">notifications</button>
+<button class="material-symbols-outlined text-neutral-300 hover:text-orange-300 transition-colors">settings</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with clean lighting and neutral background for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSKdTsIAFuxVxxKVzeylhycadjG-hN-LtwGzMNImPm3G9IgkpFInaK7uSDSt6mn_cEkGNPNWMGtzkUZgMtjggM4C6wyrPExJJoiVIQTC7pck8_ucRnl9aFkion3Sb0_9fEnrqAbUBmYAZcCHYmrwkLZScJ0eV53RP82Zw0X8vv18xKPmHG1VhDn7NVv01pdFPfZwA9H5j-OHi4Pht6t5rzju_ZAJE5v7WmMRF421GXk2hkQl2vzDNrg4sGmqADKt9K_jUNYC_Go0o"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Content -->
+<div class="mt-8 space-y-10">
+<!-- Potential Savings Hero (Bento Style) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative overflow-hidden rounded-[2rem] glass-panel p-10 flex flex-col justify-between border border-outline-variant/10 group">
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 blur-[100px] rounded-full group-hover:bg-primary/20 transition-all duration-700"></div>
+<div>
+<span class="px-4 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-bold tracking-widest uppercase">Optimized Forecast</span>
+<h2 class="text-5xl font-black mt-4 font-headline tracking-tight">Potential Savings</h2>
+<p class="text-on-surface-variant mt-3 max-w-md text-lg leading-relaxed">We analyzed your streaming and utility patterns. You could be saving up to <span class="text-white font-bold">$42.50</span> every month.</p>
+</div>
+<div class="mt-12 flex items-baseline gap-2">
+<span class="text-7xl font-black text-primary">$510</span>
+<span class="text-xl text-on-surface-variant">/ year</span>
+</div>
+</div>
+<div class="rounded-[2rem] bg-gradient-to-br from-surface-container-highest to-surface-container-low p-8 border border-outline-variant/10 flex flex-col justify-between overflow-hidden relative">
+<div class="absolute top-0 right-0 p-6 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+</div>
+<div>
+<h3 class="text-lg font-bold font-headline">Annual Efficiency</h3>
+<p class="text-sm text-on-surface-variant mt-1">Current efficiency score</p>
+</div>
+<div class="mt-6 flex items-center justify-center">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-variant" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="100" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-2xl font-black">72%</span>
+</div>
+</div>
+<button class="w-full py-3 mt-6 bg-surface-container-high hover:bg-surface-bright transition-colors rounded-xl font-bold text-sm text-secondary">Boost Score</button>
+</div>
+</section>
+<!-- Side-by-Side Comparison Section -->
+<section class="space-y-6">
+<div class="flex items-end justify-between px-4">
+<div>
+<h3 class="text-2xl font-black font-headline">Smart Substitution</h3>
+<p class="text-on-surface-variant">Recommended switch based on your usage data</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-high border border-outline-variant/20"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 rounded-lg bg-surface-container-high border border-outline-variant/20"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20 rounded-[2.5rem] overflow-hidden border border-outline-variant/10">
+<!-- Current Service -->
+<div class="bg-surface-container-low p-10 flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center p-2 shadow-xl">
+<img alt="Netflix logo" class="w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSb3ryC1FI7s6Qh6T3QAMQ4IYGG20oKqxo1jNcjvV1IUDNqWp6zcHVB0aigMP4kPArNZ7RL3Gt3AiiLnR5HgyYv4MF16l6V1XSFfHeoTLXddrfRJmNH0B9O-fkPWWi2A4wBa8YBi2ibfeFbagkCcA5Mm7Cgvo2OJhZuRCL6yai3ROv0EKgzTS0CurgzbCpZwzGZOb37U3ct8d6jJJtYQm3-qv8rOEd3lHX1YKNt9vAE2dGtRr5rJ2wgH4NV8wEiwJf7xVTrLgjpOs"/>
+</div>
+<div>
+<h4 class="text-xl font-bold">Netflix</h4>
+<p class="text-sm text-on-surface-variant">Premium 4K + HDR</p>
+</div>
+</div>
+<span class="text-sm font-bold px-3 py-1 bg-surface-container-highest rounded-full">CURRENT</span>
+</div>
+<div class="space-y-6 flex-1">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Monthly Cost</span>
+<span class="font-bold text-xl">$22.99</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Devices</span>
+<span class="font-bold">4 Screens</span>
+</div>
+<div class="flex justify-between items-center py-4">
+<span class="text-on-surface-variant">Usage (Last 30d)</span>
+<span class="font-bold">12.4 Hours</span>
+</div>
+</div>
+</div>
+<!-- Recommended Alternative -->
+<div class="bg-surface-container-high p-10 flex flex-col relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#001D38] flex items-center justify-center p-2 shadow-xl border border-blue-500/20">
+<img alt="Disney Plus logo" class="w-full object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSHCqfw90JXn0RhpKe0Vj7a4Tbd8Ul8-nlwyqyw5R4fUsO53RCWqqu1kkXrwXUYdNbwE9OT6JJkuYfrXFtbPRl-eyQGnAt2ppq6yWxpE35OWe1Uq3B9XVu1nnY2D4fIh0ylRAJ-vragGKKaKQzehK3Hxme9SYfYYDwR9B5cvv__ofWdjIHx1Oo64Rjlh2didQGqTI6tKHkyPztOkPmctd7GLkUz7nc7ip_t4rr29FFxTOJc7P4ZlsT2i3PPrx1JnouTAl_7yv3Pa0"/>
+</div>
+<div>
+<h4 class="text-xl font-bold">Disney+</h4>
+<p class="text-sm text-on-surface-variant">Premium (Annual Bundle)</p>
+</div>
+</div>
+<span class="text-sm font-bold px-3 py-1 bg-primary/20 text-primary rounded-full">RECOMMENDED</span>
+</div>
+<div class="space-y-6 flex-1 relative z-10">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Equivalent Cost</span>
+<span class="font-bold text-xl text-primary">$13.99 <span class="text-sm text-on-surface-variant font-normal">avg</span></span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/10">
+<span class="text-on-surface-variant">Devices</span>
+<span class="font-bold">4 Screens</span>
+</div>
+<div class="flex justify-between items-center py-4">
+<span class="text-on-surface-variant">Estimated Saving</span>
+<span class="font-bold text-primary-dim">+$108.00/yr</span>
+</div>
+</div>
+<button class="w-full py-4 mt-8 bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-black rounded-2xl shadow-xl shadow-primary/10 hover:scale-[1.02] transition-transform">
+                            Swap &amp; Save $9.00/mo
+                        </button>
+</div>
+</div>
+</section>
+<!-- Optimization Insights -->
+<section class="space-y-6">
+<h3 class="text-2xl font-black font-headline px-4">Optimization Insights</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Insight Card 1 -->
+<div class="glass-panel p-8 rounded-[2rem] border border-outline-variant/10 hover:border-primary/30 transition-colors group">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">leak_remove</span>
+</div>
+<h4 class="text-lg font-bold mb-2">Unused Service Detected</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">You haven't logged into <strong>Masterclass</strong> in over 90 days. Canceling this could save you $15.00/mo immediately.</p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Urgent</span>
+<button class="text-sm font-bold text-on-surface hover:text-primary transition-colors">Review Usage</button>
+</div>
+</div>
+<!-- Insight Card 2 -->
+<div class="glass-panel p-8 rounded-[2rem] border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<h4 class="text-lg font-bold mb-2">Annual Billing Opportunity</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Switching <strong>Adobe Creative Cloud</strong> to annual billing would reduce your total cost by 16% ($120/year).</p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-xs font-bold text-tertiary uppercase tracking-widest">High Impact</span>
+<button class="text-sm font-bold text-on-surface hover:text-primary transition-colors">Switch Now</button>
+</div>
+</div>
+<!-- Insight Card 3 -->
+<div class="glass-panel p-8 rounded-[2rem] border border-outline-variant/10 hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<h4 class="text-lg font-bold mb-2">Family Plan Consolidation</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Three individual <strong>Spotify</strong> accounts detected in this household. Merge into a Family Plan for $16.99 total.</p>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-xs font-bold text-primary uppercase tracking-widest">Social</span>
+<button class="text-sm font-bold text-on-surface hover:text-primary transition-colors">Merge Accounts</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Contextual FAB Suppression (Not rendered per rules for details/subpages) -->
+</main>
+</body></html>

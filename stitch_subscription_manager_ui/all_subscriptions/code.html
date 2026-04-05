@@ -1,0 +1,388 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "inverse-primary": "#b02f00",
+                  "on-tertiary": "#00344c",
+                  "on-primary": "#5f1500",
+                  "on-secondary": "#370096",
+                  "surface-container": "#201f1f",
+                  "tertiary-fixed-dim": "#86cfff",
+                  "primary": "#ffb5a0",
+                  "on-secondary-container": "#c0acff",
+                  "on-error": "#690005",
+                  "on-primary-container": "#541200",
+                  "surface-tint": "#ffb5a0",
+                  "primary-fixed": "#ffdbd1",
+                  "secondary": "#cdbdff",
+                  "on-tertiary-container": "#002d43",
+                  "surface-container-low": "#1c1b1b",
+                  "secondary-fixed": "#e8deff",
+                  "error-container": "#93000a",
+                  "inverse-surface": "#e5e2e1",
+                  "on-background": "#e5e2e1",
+                  "tertiary-fixed": "#c8e6ff",
+                  "secondary-container": "#5203d5",
+                  "surface-variant": "#353534",
+                  "on-secondary-fixed": "#20005f",
+                  "primary-fixed-dim": "#ffb5a0",
+                  "surface": "#131313",
+                  "on-surface-variant": "#e4beb4",
+                  "surface-bright": "#3a3939",
+                  "inverse-on-surface": "#313030",
+                  "on-secondary-fixed-variant": "#4f00d0",
+                  "outline-variant": "#5b4039",
+                  "on-tertiary-fixed-variant": "#004c6d",
+                  "on-surface": "#e5e2e1",
+                  "on-primary-fixed": "#3b0900",
+                  "primary-container": "#ff5722",
+                  "background": "#131313",
+                  "on-error-container": "#ffdad6",
+                  "tertiary-container": "#019ad8",
+                  "surface-container-highest": "#353534",
+                  "surface-container-lowest": "#0e0e0e",
+                  "on-primary-fixed-variant": "#862200",
+                  "outline": "#ab8980",
+                  "on-tertiary-fixed": "#001e2e",
+                  "surface-container-high": "#2a2a2a",
+                  "surface-dim": "#131313",
+                  "tertiary": "#86cfff",
+                  "error": "#ffb4ab",
+                  "secondary-fixed-dim": "#cdbdff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "2xl": "1rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Plus Jakarta Sans"],
+                  "body": ["Plus Jakarta Sans"],
+                  "label": ["Plus Jakarta Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(32, 31, 31, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(171, 137, 128, 0.15);
+    }
+    .glass-card:hover {
+      border-color: rgba(171, 137, 128, 0.4);
+    }
+    .gradient-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 87, 34, 0.05) 0%, transparent 70%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- Side Navigation Rail -->
+<aside class="flex flex-col fixed left-0 top-0 h-full h-screen w-64 border-r border-[#ffffff15] bg-[#131313] shadow-[40px_60px_60px_-15px_rgba(205,189,255,0.05)] z-50">
+<div class="px-8 py-10">
+<div class="text-xl font-bold tracking-tighter text-[#ffb5a0] mb-1">Luminous</div>
+<div class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem] text-white/50">Premium Plan</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined mr-4">grid_view</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">Dashboard</span>
+</a>
+<a class="flex items-center text-[#ffb5a0] font-semibold bg-white/5 rounded-r-full border-l-4 border-[#ff5722] px-6 py-4 group" href="#">
+<span class="material-symbols-outlined mr-4">calendar_today</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">Subscriptions</span>
+</a>
+<a class="flex items-center text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined mr-4">analytics</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">Analytics</span>
+</a>
+<a class="flex items-center text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined mr-4">payments</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">Payment</span>
+</a>
+<a class="flex items-center text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined mr-4">settings</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">Settings</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full bg-primary-container text-on-primary-container font-semibold py-4 rounded-xl scale-98 active:opacity-80 transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+<span class="font-plus-jakarta label-md uppercase tracking-widest text-[0.75rem]">New Subscription</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-64 min-h-screen relative overflow-hidden">
+<!-- Atmospheric Background Effects -->
+<div class="fixed inset-0 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary-container/10 blur-[120px] rounded-full"></div>
+</div>
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between px-8 h-20 w-full bg-[#131313]/80 backdrop-blur-xl sticky top-0 z-40 transition-all duration-300">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant/15 rounded-full px-4 py-2 w-96 focus-within:ring-1 focus-within:ring-[#ff5722]/50 transition-all">
+<span class="material-symbols-outlined text-white/40 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-white/90 placeholder:text-white/30 w-full" placeholder="Search subscriptions..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full border-2 border-surface"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-white/10">
+<img alt="User avatar" class="w-10 h-10 rounded-full object-cover" data-alt="professional male portrait with minimalist lighting and dark background for high-end tech executive profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCamv_eHShylFWrwq2_52rlt1ub4wGdMQSkC0knApfW-LoDai1Rq8Wq1GlbBSGI3-Z5ZY8RqWXjKZi8JSyOX5Ho3ijbWwZ4Dx4WWpyjAG3kL3S86D7t8KMbsmJwlGg25KjwMYqoLFWB00hZfTioyCpkbJfQL4gec8_VAYKAOZWa3qdO3iFNqhBWXhJ-LbQJq7sv1AC2PJs90LFm0Q_D2Eym_hB_sR6KwzXCKDNCv3x2bCVZjIPqcVGiKpBh_g3fxthovJOIgq4kGBk"/>
+<div class="hidden lg:block text-left">
+<p class="text-xs font-bold text-white uppercase tracking-wider">Julian Thorne</p>
+<p class="text-[10px] text-white/50 uppercase tracking-widest">Administrator</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<section class="p-8 lg:p-12 relative z-10">
+<!-- Page Header -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-bold tracking-tight text-white mb-2">Manage <span class="text-primary">Vault</span></h1>
+<p class="text-white/60 font-medium">You have 6 active subscriptions tracking $284.50 monthly.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-full border border-outline-variant/30 text-white/80 hover:bg-white/5 transition-all text-sm font-semibold tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filters
+          </button>
+<button class="px-6 py-3 rounded-full bg-surface-container-high text-white border border-outline-variant/20 hover:border-primary/40 transition-all text-sm font-semibold tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Export
+          </button>
+</div>
+</div>
+<!-- Bento Grid Subscriptions -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Subscription Card: Figma -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#000] flex items-center justify-center p-3 shadow-lg">
+<img alt="Figma logo" class="w-full h-full object-contain" data-alt="modern minimalist tech logo of figma on a clean black square background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFO-IRxCLt-mzunr6_EITeBQxY4bXTY2IkgijfmK8-A78ZJ1h0uqN63Dihtt6YV4ejmTvjfp91KSmV3HGuZmMgRkE8fmkCm4mmONFDG_NPQCNjvtSFYLoJmdH1IDdzzZ6caW7kMCj4h4elS2_5vmeCgunJsnpwAWksFaOKhozKek4oS8Duz7MgGTFxPfCvZHTOeIRq9qvx8KnhRezsx7tJjCSG4fKayqJ3kQOnMug9x4p3YtMs2N72dTQw1cXpu4Eau7Qnb7dnzIc"/>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Figma</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-secondary">Design Tool</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-extrabold text-white">$45.00</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Monthly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/30 tracking-widest mb-1">Next Billing</p>
+<p class="text-xs font-bold text-white/80">Oct 12, 2023</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl border border-outline-variant/20 transition-all group-hover:border-primary/30">
+              Manage Subscription
+            </button>
+</div>
+</div>
+<!-- Subscription Card: OpenAI (Paused State) -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group border-error/20">
+<!-- Ribbon -->
+<div class="absolute top-0 right-0">
+<div class="bg-error text-on-error font-bold text-[9px] uppercase tracking-widest py-1 px-8 rotate-45 translate-x-[30%] translate-y-[50%] shadow-lg">
+              Paused
+            </div>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#74aa9c] flex items-center justify-center p-3 shadow-lg">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white/50">OpenAI</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-white/30">Artificial Intelligence</span>
+</div>
+</div>
+<div class="text-right opacity-40">
+<p class="text-2xl font-extrabold text-white">$20.00</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Monthly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/20 tracking-widest mb-1">Status</p>
+<p class="text-xs font-bold text-error/80 uppercase">Payment Pending</p>
+</div>
+<button class="bg-error/10 hover:bg-error/20 text-error text-xs font-bold px-5 py-3 rounded-xl border border-error/20 transition-all">
+              Resume Plan
+            </button>
+</div>
+</div>
+<!-- Subscription Card: Spotify -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#1DB954] flex items-center justify-center p-3 shadow-lg">
+<span class="material-symbols-outlined text-black text-3xl" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Spotify</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary">Entertainment</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-extrabold text-white">$10.99</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Monthly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/30 tracking-widest mb-1">Next Billing</p>
+<p class="text-xs font-bold text-white/80">Oct 28, 2023</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl border border-outline-variant/20 transition-all group-hover:border-primary/30">
+              Manage Subscription
+            </button>
+</div>
+</div>
+<!-- Subscription Card: Netflix -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#E50914] flex items-center justify-center p-3 shadow-lg">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">movie</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Netflix</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary">Entertainment</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-extrabold text-white">$19.99</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Monthly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/30 tracking-widest mb-1">Next Billing</p>
+<p class="text-xs font-bold text-white/80">Nov 04, 2023</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl border border-outline-variant/20 transition-all group-hover:border-primary/30">
+              Manage Subscription
+            </button>
+</div>
+</div>
+<!-- Subscription Card: Prime Video -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#00A8E1] flex items-center justify-center p-3 shadow-lg">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">video_library</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Prime Video</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary">Entertainment</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-extrabold text-white">$139.00</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Yearly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/30 tracking-widest mb-1">Next Billing</p>
+<p class="text-xs font-bold text-white/80">Jan 15, 2024</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl border border-outline-variant/20 transition-all group-hover:border-primary/30">
+              Manage Subscription
+            </button>
+</div>
+</div>
+<!-- Subscription Card: YouTube -->
+<div class="glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] relative overflow-hidden flex flex-col justify-between min-h-[220px] group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-[#FF0000] flex items-center justify-center p-3 shadow-lg">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Youtube</h3>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] text-tertiary">Entertainment</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-2xl font-extrabold text-white">$13.99</p>
+<p class="text-[10px] uppercase font-medium text-white/40 tracking-widest">Monthly</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-[10px] uppercase text-white/30 tracking-widest mb-1">Next Billing</p>
+<p class="text-xs font-bold text-white/80">Oct 22, 2023</p>
+</div>
+<button class="bg-white/5 hover:bg-white/10 text-white text-xs font-bold px-5 py-3 rounded-xl border border-outline-variant/20 transition-all group-hover:border-primary/30">
+              Manage Subscription
+            </button>
+</div>
+</div>
+</div>
+<!-- Footer Summary / Spending Curve (Bonus Asymmetric Detail) -->
+<div class="mt-12 grid grid-cols-1 lg:grid-cols-4 gap-6">
+<div class="lg:col-span-3 glass-card rounded-2xl p-8 flex flex-col md:flex-row items-center gap-10">
+<div class="flex-shrink-0 relative">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle cx="64" cy="64" fill="none" r="56" stroke="rgba(255,255,255,0.05)" stroke-width="12"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="none" r="56" stroke="currentColor" stroke-dasharray="351.85" stroke-dashoffset="100" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold text-white">72%</span>
+<span class="text-[8px] uppercase tracking-widest text-white/40">Budget</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="text-lg font-bold text-white mb-2">Monthly Spending Capacity</h4>
+<p class="text-white/50 text-sm leading-relaxed mb-4">You are currently utilizing 72% of your allocated monthly entertainment budget. We recommend reviewing unused trials to save up to <span class="text-primary font-bold">$12.50</span> this period.</p>
+<div class="flex gap-4">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/10">
+<p class="text-[9px] uppercase tracking-tighter text-white/30">Daily Avg</p>
+<p class="text-sm font-bold text-white">$9.48</p>
+</div>
+<div class="bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/10">
+<p class="text-[9px] uppercase tracking-tighter text-white/30">Highest Category</p>
+<p class="text-sm font-bold text-tertiary">Design Tools</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container rounded-2xl p-8 flex flex-col justify-between text-on-primary-container shadow-xl shadow-primary-container/20">
+<div>
+<span class="material-symbols-outlined text-4xl mb-4">auto_awesome</span>
+<h4 class="text-lg font-extrabold leading-tight">Optimization Report Ready</h4>
+</div>
+<button class="mt-6 w-full py-3 bg-white/20 backdrop-blur-md rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-white/30 transition-all">
+            View Insights
+          </button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

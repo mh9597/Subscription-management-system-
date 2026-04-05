@@ -1,10 +1,20 @@
 const router = require('express').Router();
-const { signup, login } = require('../controllers/auth.controller');
+const auth = require('../middleware/auth.middleware');
+const { requireRole } = require('../middleware/role.middleware');
+const {
+  signup,
+  login,
+  me,
+  updateProfile,
+  changePassword,
+  updateUserRole,
+} = require('../controllers/auth.controller');
 
-// POST /api/auth/signup
 router.post('/signup', signup);
-
-// POST /api/auth/login
 router.post('/login', login);
+router.get('/me', auth, me);
+router.patch('/profile', auth, updateProfile);
+router.patch('/password', auth, changePassword);
+router.patch('/role/:userId', auth, requireRole('admin', 'internal_user'), updateUserRole);
 
 module.exports = router;

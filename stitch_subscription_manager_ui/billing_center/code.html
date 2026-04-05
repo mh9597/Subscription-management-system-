@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billing &amp; Invoice Center | Luminous Obsidian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed": "#2a1600",
+                "surface-dim": "#0e0e0e",
+                "surface-container-low": "#131313",
+                "surface-bright": "#2c2c2c",
+                "on-secondary-fixed": "#6c0034",
+                "surface-container-high": "#1f2020",
+                "secondary-fixed": "#ffc1d1",
+                "on-secondary-container": "#fff5f6",
+                "outline-variant": "#484848",
+                "inverse-primary": "#ba2000",
+                "secondary-fixed-dim": "#ffadc3",
+                "error": "#ff716c",
+                "secondary": "#ff6a9e",
+                "primary-dim": "#ff7255",
+                "tertiary-dim": "#e99210",
+                "error-dim": "#d7383b",
+                "tertiary": "#ffb152",
+                "on-error": "#490006",
+                "primary-container": "#ff775b",
+                "surface-container-lowest": "#000000",
+                "on-surface-variant": "#adaaaa",
+                "on-primary-fixed-variant": "#5c0b00",
+                "surface-variant": "#262626",
+                "on-primary-fixed": "#000000",
+                "secondary-container": "#ba005f",
+                "background": "#0e0e0e",
+                "primary": "#ff8f77",
+                "tertiary-fixed": "#f99f22",
+                "on-secondary-fixed-variant": "#a10051",
+                "primary-fixed-dim": "#ff5c3c",
+                "on-tertiary": "#593400",
+                "tertiary-container": "#f99f22",
+                "primary-fixed": "#ff775b",
+                "on-primary-container": "#4b0700",
+                "on-tertiary-fixed-variant": "#573300",
+                "error-container": "#9f0519",
+                "surface-container-highest": "#262626",
+                "inverse-on-surface": "#565555",
+                "surface": "#0e0e0e",
+                "on-secondary": "#470020",
+                "tertiary-fixed-dim": "#e99210",
+                "on-primary": "#600c00",
+                "inverse-surface": "#fcf9f8",
+                "surface-container": "#191a1a",
+                "secondary-dim": "#ff6a9e",
+                "on-surface": "#ffffff",
+                "on-background": "#ffffff",
+                "surface-tint": "#ff8f77",
+                "on-tertiary-container": "#4b2b00",
+                "on-error-container": "#ffa8a3",
+                "outline": "#767575"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background: linear-gradient(135deg, #0e0e0e 0%, #1a120e 100%);
+        font-family: 'Manrope', sans-serif;
+      }
+      .glass-card {
+        background: rgba(38, 38, 38, 0.6);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      .obsidian-glow {
+        box-shadow: 0 0 20px rgba(255, 143, 119, 0.05);
+      }
+      .active-border {
+        border-left: 4px solid #f97316;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="text-on-surface min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-neutral-900/90 backdrop-blur-3xl flex flex-col py-8 px-4 z-50 shadow-[20px_0px_40px_rgba(0,0,0,0.4)] font-['Plus_Jakarta_Sans'] tracking-wide">
+<div class="mb-10 px-4">
+<span class="text-xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">Luminous Obsidian</span>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mt-1">Premium Tier</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+<span class="font-medium">Subscriptions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span class="font-medium">Comparison</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-orange-400 border-l-4 border-orange-500 bg-neutral-800/50 scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-medium">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 hover:bg-neutral-800/30 hover:text-white transition-all scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-medium">Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-6">
+<button class="w-full py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary-container font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Add Subscription
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-64 min-h-screen">
+<!-- Top Navbar -->
+<header class="w-full h-20 sticky top-0 z-40 flex justify-between items-center px-8 w-full backdrop-blur-md bg-transparent">
+<h1 class="text-2xl font-black text-white font-headline">Billing Center</h1>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<input class="bg-surface-container-highest/60 backdrop-blur-xl border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search invoices..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-300 hover:text-orange-300 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-neutral-300 hover:text-orange-300 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 shadow-xl">
+<img class="w-full h-full object-cover" data-alt="close up portrait of professional woman in business attire with soft lighting and professional office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPvHJWlj2ccSa_CZlxjM7RgnVne0xFOzp3xep_NAW1iqIsUbE_wXAtCI-PKHP--oMFeyrCqWanw-Sy0fkBIotewG6BVu4kCyvsP_uLo8gvonh_XWDuCbOH8QjZRU_d7WYqHgfh67rkLrKiDobyYv9PwusJYN4xjRKH5jj0w9mlFazvRw3MA7_eg62vwlEDk7M4iY9Tq5yn0BzTQj2yaJzEQLCXG_Ino0dk8pvrwBHmAMwYJ1evJi1CJEYKQqnoV-THVgc5igN1vVQ"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto space-y-10">
+<!-- Monthly Total Summary Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card md:col-span-2 rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group obsidian-glow">
+<div class="absolute -right-10 -top-10 w-48 h-48 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div>
+<p class="text-on-surface-variant font-medium font-label">Monthly Spending Total</p>
+<h2 class="text-5xl font-extrabold text-white mt-2 font-headline tracking-tight">$1,482.50</h2>
+<div class="flex items-center gap-2 mt-4 text-primary text-sm font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+12.5% from last month</span>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-surface-bright flex items-center justify-center text-[10px] font-bold">A</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-surface-bright flex items-center justify-center text-[10px] font-bold">N</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-surface-bright flex items-center justify-center text-[10px] font-bold">S</div>
+</div>
+<p class="text-xs text-on-surface-variant self-center">Active across 14 services</p>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-8 flex flex-col justify-between border border-primary/5 obsidian-glow">
+<div>
+<p class="text-on-surface-variant font-medium font-label">Next Payment Due</p>
+<h3 class="text-2xl font-bold text-white mt-2 font-headline">Aug 14, 2024</h3>
+<p class="text-sm text-secondary-dim font-medium mt-1">Adobe Creative Cloud • $52.99</p>
+</div>
+<button class="w-full py-4 mt-6 rounded-xl bg-surface-container-highest hover:bg-surface-bright transition-colors text-white font-bold text-sm">
+                        View Upcoming
+                    </button>
+</div>
+</section>
+<!-- Filters & Controls -->
+<section class="flex flex-wrap items-center justify-between gap-6">
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/20">All Invoices</button>
+<button class="px-6 py-2.5 rounded-full glass-card hover:bg-surface-bright text-on-surface-variant hover:text-white font-semibold text-sm transition-all">Yearly</button>
+<button class="px-6 py-2.5 rounded-full glass-card hover:bg-surface-bright text-on-surface-variant hover:text-white font-semibold text-sm transition-all">Method</button>
+<button class="px-6 py-2.5 rounded-full glass-card hover:bg-surface-bright text-on-surface-variant hover:text-white font-semibold text-sm transition-all">Category</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-white text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                        Advanced Filters
+                    </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-white text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="file_export">file_export</span>
+                        Export CSV
+                    </button>
+</div>
+</section>
+<!-- Historical Ledger Table -->
+<section class="glass-card rounded-[2rem] overflow-hidden obsidian-glow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/40 text-on-surface-variant text-[10px] uppercase tracking-[0.2em] font-bold">
+<th class="py-6 px-8">Date</th>
+<th class="py-6 px-8">Service</th>
+<th class="py-6 px-8">Method</th>
+<th class="py-6 px-8">Amount</th>
+<th class="py-6 px-8">Status</th>
+<th class="py-6 px-8 text-right">Invoice</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="group hover:bg-white/5 transition-colors cursor-pointer">
+<td class="py-6 px-8 font-label text-sm text-neutral-300">Aug 02, 2024</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="minimalist tech logo with clean lines on dark background representing high end software service" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz4yjj6FpZ28dTxDal59H8Osd5GdRnyJ9oNF3-gZzkqhPAW33N5RFaUAzER4Q_8wzIZiUWtNezcknJZCUEFDseIqmvOYKLbQ2Y0sUhydyzQpK69KTXuNAmPIgeRE0HAeYgSKcpuT0Iq9_3RrDZTtZlUpRErHJte8LI6prN3amx57us0cEjPJFbfk8i7n3pwr5s0iSClBz0XwkmWBARxTd-bOsDcyoxCPKUpFEruYl3e946KUbGUVLPPwn5MiktzvYvBAcQL-fccBM"/>
+</div>
+<span class="font-bold text-white font-headline">Netflix Premium</span>
+</div>
+</td>
+<td class="py-6 px-8 text-sm text-on-surface-variant">Visa •••• 4242</td>
+<td class="py-6 px-8 font-bold text-white">$19.99</td>
+<td class="py-6 px-8">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Paid</span>
+</td>
+<td class="py-6 px-8 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-white/5 transition-colors cursor-pointer">
+<td class="py-6 px-8 font-label text-sm text-neutral-300">Jul 28, 2024</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="colorful abstract company brand mark for subscription service" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzthviXo9IEKuSJDjr7cZ_1pkJ6TACmF9n22bZjZbRRMmYbXJFSJIzqOrVuY-hFi3uz4zPpSqCuPHgfTJ7cpjw0u5jqOEPO3ejj7KbQDd_WslKEbXjs3SYtgsT78wzH4ubyCo5EKrEhygVNoPh0wECiM42TN_eax6cuclSuuSN3HB9OgEPtB-7pl10tEARvFXECWvdOcGkvuay_U5WojatzOWDBvh2SVLKc94Q6ZwtOTi-OEnCU6JGLtLK7bjXGKQp1Be59a7FFOQ"/>
+</div>
+<span class="font-bold text-white font-headline">AWS Hosting</span>
+</div>
+</td>
+<td class="py-6 px-8 text-sm text-on-surface-variant">Mastercard •••• 8812</td>
+<td class="py-6 px-8 font-bold text-white">$342.12</td>
+<td class="py-6 px-8">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Paid</span>
+</td>
+<td class="py-6 px-8 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-white/5 transition-colors cursor-pointer">
+<td class="py-6 px-8 font-label text-sm text-neutral-300">Jul 25, 2024</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="clean minimal vector logo icon for cloud storage provider" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsiRWVZ3VsvBxFhKaHyxwQTKnuY8Z86xRODfCqCw3EhRda2hN67e2p5sksdnHiz3w0K4lgfozO6s18eKSq7-067PME2OOqIYdTTJ7QAlNpwB6Ov-_Gv0urrKe3cWae9XzNZQL_tqQCpLLw4GWTvf2c6-FmNmTYGn6tmIgU5Z4iC3xaSxFhLaDAs0koUpVH0wOjd_6ZmkAGcM5OAl0M2S-j2eX-A7dEzEAAK2kCsCks70pmpZMtuXGx3HTWA_mKVKTq7GxsojtnCEU"/>
+</div>
+<span class="font-bold text-white font-headline">Adobe Suite</span>
+</div>
+</td>
+<td class="py-6 px-8 text-sm text-on-surface-variant">Visa •••• 4242</td>
+<td class="py-6 px-8 font-bold text-white">$52.99</td>
+<td class="py-6 px-8">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-orange-500/10 text-orange-400 border border-orange-500/20">Pending</span>
+</td>
+<td class="py-6 px-8 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-white/5 transition-colors cursor-pointer">
+<td class="py-6 px-8 font-label text-sm text-neutral-300">Jul 19, 2024</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="abstract circular logo for media streaming platform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXpvn6eg3g8XT-17pGk86A4_F8xL-t2CEvDJMle4zyh7NaUfJktgj7yFn4hW8nrUX8qRp3ISy3u6ITDKAyN6eLP1bLMR1o676cNI1Su5zuqCBMpB7_sMfrjrKmzdRMV6o7qRjQDBoDWzFIrJjX9LB1p853PGjlUNYbDIoeqSJAU60oylrztovUAm6ATugPc8nTj2NYpZ2SPUku1dzO2yYu1LHeMFXxAcwCCBBP8Vp_ghQUh6zIifIXscYbg5izLMQXXYglxJhN8BI"/>
+</div>
+<span class="font-bold text-white font-headline">Spotify Family</span>
+</div>
+</td>
+<td class="py-6 px-8 text-sm text-on-surface-variant">Amex •••• 1009</td>
+<td class="py-6 px-8 font-bold text-white">$15.99</td>
+<td class="py-6 px-8">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Paid</span>
+</td>
+<td class="py-6 px-8 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-high/20 flex justify-between items-center">
+<p class="text-sm text-on-surface-variant">Showing 4 of 28 transactions</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center glass-card hover:bg-surface-bright text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary/20 text-primary font-bold transition-colors">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center glass-card hover:bg-surface-bright text-on-surface-variant transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center glass-card hover:bg-surface-bright text-on-surface-variant transition-colors">3</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center glass-card hover:bg-surface-bright text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminous - Netflix Subscription Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#e8deff",
+                    "on-secondary-fixed": "#20005f",
+                    "primary-fixed": "#ffdbd1",
+                    "surface-dim": "#131313",
+                    "surface-container-highest": "#353534",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary-fixed": "#3b0900",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "error-container": "#93000a",
+                    "background": "#131313",
+                    "surface-container": "#201f1f",
+                    "surface-variant": "#353534",
+                    "on-primary-container": "#541200",
+                    "outline": "#ab8980",
+                    "tertiary-container": "#019ad8",
+                    "primary": "#ffb5a0",
+                    "surface-tint": "#ffb5a0",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#c8e6ff",
+                    "surface-bright": "#3a3939",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed-dim": "#cdbdff",
+                    "on-secondary-container": "#c0acff",
+                    "on-tertiary-fixed-variant": "#004c6d",
+                    "tertiary-fixed-dim": "#86cfff",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "tertiary": "#86cfff",
+                    "inverse-primary": "#b02f00",
+                    "on-surface": "#e5e2e1",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "on-tertiary-fixed": "#001e2e",
+                    "on-secondary": "#370096",
+                    "on-tertiary": "#00344c",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#5f1500",
+                    "secondary-container": "#5203d5",
+                    "on-primary-fixed-variant": "#862200",
+                    "error": "#ffb4ab",
+                    "primary-container": "#ff5722",
+                    "outline-variant": "#5b4039",
+                    "on-surface-variant": "#e4beb4",
+                    "secondary": "#cdbdff",
+                    "on-tertiary-container": "#002d43",
+                    "surface": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(32, 31, 31, 0.4);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+        }
+        .ethereal-glow {
+            box-shadow: 0 40px 60px -15px rgba(205, 189, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#131313]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_40px_60px_-15px_rgba(205,189,255,0.1)] font-plus-jakarta-sans text-sm tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#ff5722]">Luminous</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-white/60 hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-full active:scale-95" href="#">Dashboard</a>
+<a class="text-[#ff5722] font-semibold hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-full active:scale-95" href="#">Subscriptions</a>
+<a class="text-white/60 hover:bg-white/5 transition-all duration-300 px-3 py-1 rounded-full active:scale-95" href="#">Insights</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container-lowest rounded-full px-4 py-1.5 border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm text-white/40 mr-2">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-0 text-white/80 placeholder:text-white/20 w-32 focus:w-48 transition-all" placeholder="Search services..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-white/60 hover:text-white transition-colors">notifications</button>
+<button class="material-symbols-outlined text-white/60 hover:text-white transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User profile" data-alt="Close up portrait of a young professional man with a confident expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOYAeQZ8uj7NYuo5XPMawU3rDHGSZbmX9Clo-x1w2iUtCB78tLhmt8Gylod7LmLX9zQfhIp2cPs9fp9-FITzYDcpCu0fbm4sjeDWyjDDaxU9g1gGo3p8tmuYgcuAiTcx24TAYydGcq1ijGFrZj1HZe1ww64KolBSWUqKQTLTnUCOm4_zQ53xSORdxLQ9uDNQG9McLR1skvjQJWlhd0v5nExRYb5Xhtp204eLBaXEavLMheRub1qs130E372E1Wt1v_rQWll3n__nU"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on Detail Focused Page per Shell Logic) -->
+<!-- Content starts below header -->
+<main class="pt-16 pb-24 max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Breadcrumb / Navigation Back -->
+<div class="py-8 flex items-center gap-2 text-white/40 group cursor-pointer w-fit active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="label-md uppercase tracking-widest text-[10px] font-bold">Back to Subscriptions</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Hero & Main Details (Left Column) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Service Hero Card -->
+<section class="glass-panel rounded-3xl p-8 border border-outline-variant/15 relative overflow-hidden ethereal-glow">
+<!-- Atmospheric Background Glow -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl flex items-center justify-center p-4 border border-white/5">
+<img alt="Netflix logo" class="w-full h-auto object-contain" data-alt="The iconic red Netflix 'N' logo isolated on a dark, sleek background with a glossy finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7u522vkp4lKvJYViW9BvymK8YvooHMUFAyER9sxeGMqIPFmpi9FIXg_NQU9H24QRoLxTXL5LH7n6A-9mh72Y5cteMLeDm-BefgAsQg0PS9GvIKV50PrjG6FZcAF0MRuq45O_W1BKuugZLMOi15WFr3LBdV_3uCIg8O90zMVphM8SV_vJeuYpKFce29V5-dwuC7tcmzzd01Lyy-QwSrODuVPCh54lYRqvpw0Hb9U3GfNBU4LN_lSfbPdI9QLmi8F6tY9-lwtPJVPg"/>
+</div>
+<div>
+<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-1">Netflix</h1>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(255,87,34,0.6)]"></span>
+<span class="label-md text-white/60 uppercase tracking-widest text-[10px]">Active Subscription</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary-container text-on-primary-container font-semibold py-3 px-8 rounded-xl hover:opacity-90 active:scale-95 transition-all text-sm">Manage</button>
+<button class="bg-surface-container-highest/50 backdrop-blur-md border border-outline-variant/20 text-white font-medium py-3 px-4 rounded-xl hover:bg-white/10 transition-all active:scale-95">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Hero Stats Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-8 mt-12 pt-8 border-t border-white/5">
+<div>
+<p class="label-md text-white/40 uppercase tracking-widest text-[10px] mb-2">Current Plan</p>
+<p class="text-xl font-semibold text-on-surface">Family Plan</p>
+</div>
+<div>
+<p class="label-md text-white/40 uppercase tracking-widest text-[10px] mb-2">Monthly Cost</p>
+<div class="flex items-baseline gap-1">
+<p class="text-xl font-bold text-primary">$19.99</p>
+<span class="text-xs text-white/40">/mo</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-1">
+<p class="label-md text-white/40 uppercase tracking-widest text-[10px] mb-2">Billing Since</p>
+<p class="text-xl font-semibold text-on-surface">April 2023</p>
+</div>
+</div>
+</section>
+<!-- Usage Insights (Asymmetric Layout Component) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-panel rounded-3xl p-6 border border-outline-variant/15 flex flex-col justify-between min-h-[200px]">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4">analytics</span>
+<h3 class="text-lg font-semibold text-white">Usage Analytics</h3>
+<p class="text-sm text-white/40 mt-1">Watching hours this month</p>
+</div>
+<div class="flex items-end gap-3 mt-4">
+<div class="flex-1 bg-white/5 h-12 rounded-lg relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-3/4 h-full bg-gradient-to-t from-secondary/40 to-secondary/10"></div>
+</div>
+<span class="text-2xl font-bold text-secondary">42h</span>
+</div>
+</div>
+<div class="glass-panel rounded-3xl p-6 border border-outline-variant/15 flex flex-col justify-between min-h-[200px]">
+<div>
+<span class="material-symbols-outlined text-primary mb-4">notifications_active</span>
+<h3 class="text-lg font-semibold text-white">Next Payment</h3>
+<p class="text-sm text-white/40 mt-1">Due in 12 days</p>
+</div>
+<div class="mt-4">
+<p class="text-2xl font-bold text-white">Oct 14, 2023</p>
+<p class="text-[10px] uppercase tracking-widest text-primary font-bold mt-1">Automatic Renewal On</p>
+</div>
+</div>
+</section>
+<!-- Payment History -->
+<section class="glass-panel rounded-3xl overflow-hidden border border-outline-variant/15">
+<div class="p-6 border-b border-white/5 flex justify-between items-center">
+<h2 class="text-lg font-bold text-white tracking-tight">Payment History</h2>
+<button class="text-xs text-primary font-semibold hover:underline">Download All</button>
+</div>
+<div class="divide-y divide-white/5">
+<!-- History Item -->
+<div class="p-5 flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40 text-lg">receipt_long</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-white">September Billing Cycle</p>
+<p class="text-[10px] text-white/40 uppercase tracking-wider">Sep 14, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-6 text-right">
+<div>
+<p class="text-sm font-bold text-white">$19.99</p>
+<p class="text-[10px] text-primary uppercase font-bold tracking-widest">Paid</p>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:text-white transition-colors cursor-pointer">download</span>
+</div>
+</div>
+<!-- History Item -->
+<div class="p-5 flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40 text-lg">receipt_long</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-white">August Billing Cycle</p>
+<p class="text-[10px] text-white/40 uppercase tracking-wider">Aug 14, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-6 text-right">
+<div>
+<p class="text-sm font-bold text-white">$19.99</p>
+<p class="text-[10px] text-primary uppercase font-bold tracking-widest">Paid</p>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:text-white transition-colors cursor-pointer">download</span>
+</div>
+</div>
+<!-- History Item -->
+<div class="p-5 flex items-center justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40 text-lg">receipt_long</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-white">July Billing Cycle</p>
+<p class="text-[10px] text-white/40 uppercase tracking-wider">Jul 14, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-6 text-right">
+<div>
+<p class="text-sm font-bold text-white">$19.99</p>
+<p class="text-[10px] text-primary uppercase font-bold tracking-widest">Paid</p>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:text-white transition-colors cursor-pointer">download</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Side Sidebar / Actions (Right Column) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Quick Actions Panel -->
+<div class="glass-panel rounded-3xl p-6 border border-outline-variant/15 ethereal-glow">
+<h2 class="label-md text-white/40 uppercase tracking-widest text-[10px] mb-6">Subscription Controls</h2>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">published_with_changes</span>
+<span class="text-sm font-medium">Change Plan</span>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">pause_circle</span>
+<span class="text-sm font-medium">Pause Subscription</span>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/5 rounded-2xl transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">credit_card</span>
+<span class="text-sm font-medium">Update Payment Method</span>
+</div>
+<span class="material-symbols-outlined text-white/20 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5">
+<button class="w-full py-4 text-xs font-bold text-error/60 uppercase tracking-widest hover:text-error hover:bg-error/5 rounded-xl transition-all">
+                            Cancel Subscription
+                        </button>
+</div>
+</div>
+<!-- Plan Perks Bento Box -->
+<div class="glass-panel rounded-3xl p-6 border border-outline-variant/15 bg-gradient-to-br from-surface-container-low to-surface-container-lowest">
+<h2 class="label-md text-white/40 uppercase tracking-widest text-[10px] mb-6">Plan Perks</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-highest/30 rounded-2xl p-4 border border-white/5">
+<span class="material-symbols-outlined text-primary mb-2">high_quality</span>
+<p class="text-[10px] text-white/40 uppercase">Video</p>
+<p class="text-xs font-bold">4K + HDR</p>
+</div>
+<div class="bg-surface-container-highest/30 rounded-2xl p-4 border border-white/5">
+<span class="material-symbols-outlined text-secondary mb-2">devices</span>
+<p class="text-[10px] text-white/40 uppercase">Screens</p>
+<p class="text-xs font-bold">4 Devices</p>
+</div>
+<div class="bg-surface-container-highest/30 rounded-2xl p-4 border border-white/5">
+<span class="material-symbols-outlined text-tertiary mb-2">download</span>
+<p class="text-[10px] text-white/40 uppercase">Offline</p>
+<p class="text-xs font-bold">Unlimited</p>
+</div>
+<div class="bg-surface-container-highest/30 rounded-2xl p-4 border border-white/5">
+<span class="material-symbols-outlined text-white/40 mb-2">ad_off</span>
+<p class="text-[10px] text-white/40 uppercase">Ads</p>
+<p class="text-xs font-bold">Ad-free</p>
+</div>
+</div>
+</div>
+<!-- Featured Recommendation -->
+<div class="relative rounded-3xl overflow-hidden aspect-[4/3] group">
+<img alt="Netflix original thumbnail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Cinematic still from a science fiction movie showing a high-tech control room with glowing blue interfaces and dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQkYY0ykRj4IO5e5_sbtNn4gcdhOHav4hIgxnhswZU_bXvjvzHeuHQx6cEZDBu1xaZe2ZHdtQMAHk3f2R3XLvtcgVPIYGW74aSrVhEl4A21kBD8bNb1VeoxxOx9TLGszeKOycLoBOmAgk1DL27LAce9j52hpkxjetbcAWq5bV22m4T6xfTH-GduWyIhnusMU0uob7gAr6iascN9Vwx8185wIUPJgdrivme-_jW_K_eqrNs2XdXOLkSRYrTKVDC-LU9mWNm9a-b9o8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<span class="bg-primary/20 backdrop-blur-md text-primary text-[10px] font-black px-2 py-1 rounded uppercase tracking-tighter mb-2 inline-block">Trending Now</span>
+<h4 class="text-xl font-bold text-white leading-tight">Explore Netflix Originals</h4>
+<button class="mt-3 flex items-center gap-2 text-xs font-bold text-white/80 group">
+                            Open Netflix <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">open_in_new</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Navigation Shell Mobile Only -->
+<nav class="md:hidden fixed bottom-0 w-full glass-panel border-t border-white/10 h-20 flex justify-around items-center px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Dash</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#ff5722]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">subscriptions</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Subs</span>
+</button>
+<div class="w-12 h-12 -mt-10 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined">add</span>
+</div>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Insights</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white/40">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Wallet</span>
+</button>
+</nav>
+</body></html>

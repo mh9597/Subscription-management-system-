@@ -61,4 +61,16 @@ const deleteProduct = async (req, res) => {
   }
 };
 
-module.exports = { getProducts, createProduct, updateProduct, deleteProduct };
+// GET /api/products/:id — public
+const getProductById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const product = await prisma.product.findUnique({ where: { id } });
+    if (!product) return sendError(res, 404, 'Product not found.');
+    res.status(200).json({ data: product, message: 'Product fetched successfully' });
+  } catch (err) {
+    sendError(res, 500, 'Server error', err);
+  }
+};
+
+module.exports = { getProducts, getProductById, createProduct, updateProduct, deleteProduct };

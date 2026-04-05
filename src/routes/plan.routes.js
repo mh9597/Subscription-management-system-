@@ -1,8 +1,10 @@
 const router = require('express').Router();
 const auth = require('../middleware/auth.middleware');
-const { getPlans, createPlan } = require('../controllers/plan.controller');
+const { requireRole } = require('../middleware/role.middleware');
+const { getPlans, getPlanById, createPlan } = require('../controllers/plan.controller');
 
-router.get('/', getPlans);            // public
-router.post('/', auth, createPlan);   // protected
+router.get('/', getPlans);              // GET  /api/plans  (public)
+router.get('/:id', getPlanById);        // GET  /api/plans/:id (public)
+router.post('/', auth, requireRole('admin', 'internal_user'), createPlan);     // POST /api/plans (admin/internal_user)
 
 module.exports = router;

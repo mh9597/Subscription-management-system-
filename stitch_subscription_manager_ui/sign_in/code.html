@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#5c0b00",
+                        "error-container": "#9f0519",
+                        "surface": "#0e0e0e",
+                        "on-primary-container": "#4b0700",
+                        "secondary": "#ff6a9e",
+                        "on-background": "#ffffff",
+                        "on-primary-fixed": "#000000",
+                        "surface-variant": "#262626",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-low": "#131313",
+                        "on-surface": "#ffffff",
+                        "primary-container": "#ff775b",
+                        "on-secondary-fixed": "#6c0034",
+                        "tertiary-fixed": "#f99f22",
+                        "primary-fixed-dim": "#ff5c3c",
+                        "primary-dim": "#ff7255",
+                        "on-tertiary-fixed-variant": "#573300",
+                        "surface-tint": "#ff8f77",
+                        "on-secondary-container": "#fff5f6",
+                        "secondary-container": "#ba005f",
+                        "background": "#0e0e0e",
+                        "tertiary-dim": "#e99210",
+                        "on-tertiary": "#593400",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-highest": "#262626",
+                        "on-surface-variant": "#adaaaa",
+                        "inverse-surface": "#fcf9f8",
+                        "on-tertiary-container": "#4b2b00",
+                        "on-secondary": "#470020",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container": "#191a1a",
+                        "primary": "#ff8f77",
+                        "secondary-fixed-dim": "#ffadc3",
+                        "on-error": "#490006",
+                        "on-secondary-fixed-variant": "#a10051",
+                        "primary-fixed": "#ff775b",
+                        "inverse-primary": "#ba2000",
+                        "error": "#ff716c",
+                        "tertiary-fixed-dim": "#e99210",
+                        "secondary-fixed": "#ffc1d1",
+                        "outline-variant": "#484848",
+                        "surface-container-high": "#1f2020",
+                        "on-error-container": "#ffa8a3",
+                        "on-primary": "#600c00",
+                        "tertiary-container": "#f99f22",
+                        "secondary-dim": "#ff6a9e",
+                        "outline": "#767575",
+                        "tertiary": "#ffb152",
+                        "on-tertiary-fixed": "#2a1600",
+                        "error-dim": "#d7383b",
+                        "inverse-on-surface": "#565555"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ethereal-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 143, 119, 0.08) 0%, transparent 70%);
+        }
+        .light-leak {
+            background: linear-gradient(135deg, rgba(255, 119, 91, 0.1) 0%, transparent 40%, rgba(255, 106, 158, 0.05) 100%);
+        }
+        .glass-card {
+            background: rgba(38, 38, 38, 0.4);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen relative overflow-x-hidden">
+<!-- Atmospheric Background Layers -->
+<div class="fixed inset-0 z-[-1] bg-[radial-gradient(at_0%_0%,_#131313_0%,_#0e0e0e_100%)]"></div>
+<div class="fixed inset-0 z-[-1] light-leak"></div>
+<div class="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] ethereal-glow blur-[100px] rounded-full opacity-40"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] ethereal-glow blur-[120px] rounded-full opacity-30"></div>
+<!-- Header Navigation (Shared Component Logic - Suppressed shell, simplified for Sign In) -->
+<header class="fixed top-0 w-full z-50">
+<nav class="flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<div class="text-2xl font-bold bg-gradient-to-r from-[#ff8f77] to-[#ff775b] bg-clip-text text-transparent font-headline tracking-wide">
+                Luminous Obsidian
+            </div>
+<div class="flex items-center gap-6">
+<span class="text-on-surface-variant text-sm font-label">Don't have an account?</span>
+<a class="text-primary font-bold text-sm font-label hover:text-white transition-colors duration-300" href="#">Sign Up</a>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">help_outline</span>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex items-center justify-center min-h-screen pt-20 pb-12 px-6">
+<div class="w-full max-w-[480px]">
+<!-- Glassmorphic Card -->
+<div class="glass-card rounded-[2rem] border border-outline-variant/10 p-10 md:p-12 shadow-[0px_20px_40px_rgba(0,0,0,0.4)] relative overflow-hidden group">
+<!-- Inner Subtle Glow -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 blur-[60px] rounded-full group-hover:bg-primary/20 transition-all duration-700"></div>
+<!-- Content -->
+<div class="relative z-10">
+<div class="mb-10 text-center">
+<h1 class="text-4xl font-extrabold font-headline tracking-tight mb-3">Welcome Back</h1>
+<p class="text-on-surface-variant font-label text-sm">Enter your obsidian credentials to access your dashboard</p>
+</div>
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-xs font-bold tracking-widest uppercase text-on-surface-variant ml-1" for="email">Email Address</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-highest/60 border-none rounded-xl py-4 px-5 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all duration-300 font-label" id="email" placeholder="name@domain.com" type="email"/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">mail</span>
+</div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center ml-1">
+<label class="block text-xs font-bold tracking-widest uppercase text-on-surface-variant" for="password">Password</label>
+<a class="text-[11px] font-bold text-primary-dim hover:text-primary transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<input class="w-full bg-surface-container-highest/60 border-none rounded-xl py-4 px-5 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all duration-300 font-label" id="password" placeholder="••••••••" type="password"/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+</div>
+</div>
+<!-- Sign In Button -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-bold py-4 rounded-full shadow-[0px_10px_25px_rgba(255,143,119,0.3)] hover:shadow-[0px_15px_35px_rgba(255,143,119,0.4)] active:scale-[0.98] transition-all duration-300 font-headline text-lg mt-4" type="submit">
+                            Sign In
+                        </button>
+</form>
+<!-- Divider -->
+<div class="relative my-10">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest font-bold">
+<span class="bg-transparent px-4 text-on-surface-variant backdrop-blur-sm">Or continue with</span>
+</div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-surface-container-highest/40 hover:bg-surface-container-highest/60 border border-outline-variant/10 py-3.5 rounded-xl transition-all duration-300 group">
+<div class="w-5 h-5 flex items-center justify-center bg-white rounded-full">
+<img alt="" class="w-3 h-3" data-alt="Official Google G logo in brand colors on a clean white circular background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqBesB5BV-9amB4ib-DjsEtBGNmzlzBfAKFprcSUjJ2Qxe-HMBB1Ah49Bzt-bS_SMs-CtuMM0N2DK2fGCaixE7nZAquKT66ut2ByQXSlTcGI9c6J1wGvzRxTZ_xFRVuCwSqIk_DNvWIumkqPIznXg8kreoXObI39KSex1FUiE0tYQH1673RbShU-vKpBhywyJyLSjB8aXssUhDIEhhttxyOLfsJvXoHTmbVVa2NOBCh1xJ0sR7ihBrDShO2ASOY8P-N9hQDANxWXo"/>
+</div>
+<span class="text-sm font-bold font-label">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-surface-container-highest/40 hover:bg-surface-container-highest/60 border border-outline-variant/10 py-3.5 rounded-xl transition-all duration-300 group">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">ios</span>
+<span class="text-sm font-bold font-label">Apple</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Links (Shared Component Style) -->
+<footer class="mt-8 flex justify-center items-center gap-6 px-8 py-4 w-full">
+<span class="text-[#adaaaa] font-['Manrope'] text-sm">© 2024 Luminous Obsidian.</span>
+<div class="flex gap-4">
+<a class="text-[#adaaaa] font-['Manrope'] text-sm hover:text-[#ff8f77] transition-colors" href="#">Privacy</a>
+<a class="text-[#adaaaa] font-['Manrope'] text-sm hover:text-[#ff8f77] transition-colors" href="#">Terms</a>
+<a class="text-[#adaaaa] font-['Manrope'] text-sm hover:text-[#ff8f77] transition-colors" href="#">Support</a>
+</div>
+</footer>
+</div>
+</main>
+<!-- Side Ethereal Visual (Asymmetric Layout Element) -->
+<div class="hidden lg:block fixed top-1/4 -right-20 w-[400px] h-[400px] glass-card rounded-full border border-primary/10 opacity-20 pointer-events-none"></div>
+</body></html>

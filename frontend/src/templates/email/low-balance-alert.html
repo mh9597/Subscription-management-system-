@@ -1,0 +1,187 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#e8deff",
+            "on-error-container": "#ffdad6",
+            "on-tertiary": "#00344c",
+            "surface-bright": "#3a3939",
+            "on-primary-container": "#541200",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-low": "#1c1b1b",
+            "on-primary": "#5f1500",
+            "surface-container-lowest": "#0e0e0e",
+            "on-secondary": "#370096",
+            "primary-fixed": "#ffdbd1",
+            "primary": "#ffb5a0",
+            "on-background": "#e5e2e1",
+            "secondary-container": "#5203d5",
+            "error-container": "#93000a",
+            "surface-container-high": "#2a2a2a",
+            "outline-variant": "#5b4039",
+            "surface-tint": "#ffb5a0",
+            "surface-container-highest": "#353534",
+            "on-tertiary-fixed-variant": "#004c6d",
+            "outline": "#ab8980",
+            "on-surface": "#e5e2e1",
+            "tertiary-container": "#019ad8",
+            "tertiary-fixed-dim": "#86cfff",
+            "error": "#ffb4ab",
+            "on-secondary-container": "#c0acff",
+            "primary-container": "#ff5722",
+            "inverse-primary": "#b02f00",
+            "tertiary": "#86cfff",
+            "surface-container": "#201f1f",
+            "surface-variant": "#353534",
+            "on-surface-variant": "#e4beb4",
+            "on-secondary-fixed": "#20005f",
+            "on-tertiary-container": "#002d43",
+            "tertiary-fixed": "#c8e6ff",
+            "primary-fixed-dim": "#ffb5a0",
+            "inverse-on-surface": "#313030",
+            "on-secondary-fixed-variant": "#4f00d0",
+            "on-primary-fixed-variant": "#862200",
+            "secondary-fixed-dim": "#cdbdff",
+            "secondary": "#cdbdff",
+            "background": "#131313",
+            "surface-dim": "#131313",
+            "on-tertiary-fixed": "#001e2e",
+            "on-error": "#690005",
+            "surface": "#131313",
+            "on-primary-fixed": "#3b0900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-card {
+      background: rgba(32, 31, 31, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glow-orange {
+      box-shadow: 0 0 40px rgba(255, 87, 34, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-[#131313] text-on-surface min-h-screen flex items-center justify-center p-4">
+<!-- Main Email Container -->
+<div class="w-full max-w-xl mx-auto space-y-8">
+<!-- Brand Header -->
+<header class="bg-[#131313]/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full rounded-xl shadow-[0_40px_60px_-15px_rgba(205,189,255,0.1)]">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<span class="text-xl font-bold tracking-tighter text-[#ff5722]">Luminous Obsidian</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-gray-400">notifications</span>
+<span class="material-symbols-outlined text-gray-400">help_outline</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="text-center space-y-8">
+<!-- Warning Icon Section -->
+<div class="relative inline-block">
+<div class="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center glow-orange border border-primary-container/20">
+<span class="material-symbols-outlined text-5xl text-[#ff5722]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="absolute -inset-4 bg-primary-container/5 blur-2xl rounded-full -z-10"></div>
+</div>
+<!-- Hero Message -->
+<div class="space-y-3">
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface">Low Balance Alert</h1>
+<p class="text-on-surface-variant max-w-md mx-auto leading-relaxed">Your current balance is insufficient to cover your upcoming premium subscriptions. Action is required to prevent service interruption.</p>
+</div>
+<!-- Subscription Details Glass Card -->
+<section class="glass-card border border-outline-variant/15 p-8 rounded-[1.5rem] relative overflow-hidden text-left group">
+<!-- Accent Glow -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 blur-[60px]"></div>
+<div class="relative z-10 space-y-6">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+<img alt="Netflix" class="w-8 h-8 object-contain" data-alt="Netflix corporate logo icon with high contrast red letter N on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq1UsixEfPz0pfboO33eAF-PIMPDL8q67rNCmCLQR-4VtYORBkMkzwVdazMexJJKrVfZV_v7jr4926IqxGFAy9CxHqmDHeD-m--oLHPa4kTuV2jZXGb_DnYMK4c_o0LULQlrBytCqP9PuB477NUiVKPMRgrQXnym2TjwzciY429CAuWAKJp4fuOiAj2JQA1RmF9y5PDdeJAaQg8MAS7txgHy_BcuvXJY0OD3bfVwzak3pXYh5dyMPLuiJyTS-zCYatBY0givPca9Q"/>
+</div>
+<div>
+<h3 class="font-bold text-lg text-on-surface">Netflix Premium</h3>
+<p class="text-sm text-on-surface-variant">Standard Monthly Plan</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-xs uppercase tracking-widest text-primary font-semibold mb-1">DUE ON</span>
+<span class="text-on-surface font-medium">Oct 24, 2024</span>
+</div>
+</div>
+<div class="h-px bg-outline-variant/10 w-full"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<p class="text-[0.65rem] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Subscription Cost</p>
+<p class="text-2xl font-bold text-on-surface">$19.99</p>
+</div>
+<div class="p-4 rounded-xl bg-primary-container/5 border border-primary-container/20">
+<p class="text-[0.65rem] uppercase tracking-widest text-primary font-bold mb-1">Balance Shortfall</p>
+<p class="text-2xl font-bold text-primary">$5.50</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Cluster -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+<button class="w-full sm:w-auto px-10 py-4 bg-primary-container text-on-primary-container font-bold rounded-xl hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+          Top Up Now
+        </button>
+<button class="w-full sm:w-auto px-8 py-4 bg-surface-variant/30 backdrop-blur-md text-on-surface font-semibold rounded-xl border border-outline-variant/20 hover:bg-surface-variant/50 transition-colors">
+          Manage Payment Methods
+        </button>
+</div>
+</main>
+<!-- Secure Footer -->
+<footer class="bg-[#131313] py-12 border-t border-white/5 flex flex-col items-center gap-8 w-full text-center">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-on-surface/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-surface/40">lock</span>
+</div>
+<span class="text-sm font-bold text-white tracking-tight">SECURE TRANSACTION PROTOCOL</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-gray-500 hover:text-[#ff5722] transition-colors" href="#">Security Protocols</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-gray-500 hover:text-[#ff5722] transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-gray-500 hover:text-[#ff5722] transition-colors" href="#">Help Center</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-gray-500 hover:text-[#ff5722] transition-colors" href="#">Contact Support</a>
+</div>
+<div class="space-y-2">
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-gray-500 opacity-80">
+          © 2024 Luminous Obsidian. Secure Subscription Management.
+        </p>
+<p class="text-[10px] text-gray-600 max-w-sm mx-auto">
+          This is an automated security notification. Encryption: AES-256-GCM verified.
+        </p>
+</div>
+</footer>
+</div>
+</body></html>

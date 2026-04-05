@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminous Obsidian | Subscription Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#b02f00",
+                    "on-tertiary": "#00344c",
+                    "on-primary": "#5f1500",
+                    "on-secondary": "#370096",
+                    "surface-container": "#201f1f",
+                    "tertiary-fixed-dim": "#86cfff",
+                    "primary": "#ffb5a0",
+                    "on-secondary-container": "#c0acff",
+                    "on-error": "#690005",
+                    "on-primary-container": "#541200",
+                    "surface-tint": "#ffb5a0",
+                    "primary-fixed": "#ffdbd1",
+                    "secondary": "#cdbdff",
+                    "on-tertiary-container": "#002d43",
+                    "surface-container-low": "#1c1b1b",
+                    "secondary-fixed": "#e8deff",
+                    "error-container": "#93000a",
+                    "inverse-surface": "#e5e2e1",
+                    "on-background": "#e5e2e1",
+                    "tertiary-fixed": "#c8e6ff",
+                    "secondary-container": "#5203d5",
+                    "surface-variant": "#353534",
+                    "on-secondary-fixed": "#20005f",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface": "#131313",
+                    "on-surface-variant": "#e4beb4",
+                    "surface-bright": "#3a3939",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed-variant": "#4f00d0",
+                    "outline-variant": "#5b4039",
+                    "on-tertiary-fixed-variant": "#004c6d",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed": "#3b0900",
+                    "primary-container": "#ff5722",
+                    "background": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#019ad8",
+                    "surface-container-highest": "#353534",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed-variant": "#862200",
+                    "outline": "#ab8980",
+                    "on-tertiary-fixed": "#001e2e",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-dim": "#131313",
+                    "tertiary": "#86cfff",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#cdbdff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(32, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(171, 137, 128, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col fixed left-0 top-0 h-full h-screen w-64 border-r border-[#ffffff15] bg-[#131313] shadow-[40px_60px_60px_-15px_rgba(205,189,255,0.05)] z-50">
+<div class="px-8 py-10">
+<span class="text-xl font-bold tracking-tighter text-[#ffb5a0]">Luminous</span>
+<p class="text-[0.75rem] font-medium uppercase tracking-widest text-white/30 mt-1">Premium Plan</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-4 text-[#ffb5a0] font-semibold bg-white/5 rounded-r-full border-l-4 border-[#ff5722] px-6 py-4" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="label-md uppercase tracking-widest text-[0.75rem]">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="label-md uppercase tracking-widest text-[0.75rem]">Subscriptions</span>
+</a>
+<a class="flex items-center gap-4 text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="label-md uppercase tracking-widest text-[0.75rem]">Analytics</span>
+</a>
+<a class="flex items-center gap-4 text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="label-md uppercase tracking-widest text-[0.75rem]">Payment</span>
+</a>
+<a class="flex items-center gap-4 text-white/50 hover:text-white px-6 py-4 transition-colors hover:bg-white/5" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="label-md uppercase tracking-widest text-[0.75rem]">Settings</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-xl hover:opacity-90 active:scale-95 transition-all">
+                New Subscription
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="flex items-center justify-between ml-64 px-8 h-20 w-[calc(100%-16rem)] bg-[#131313]/80 backdrop-blur-xl fixed top-0 z-40">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-white/40">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-[#ff5722]/50 text-white placeholder-white/20" placeholder="Search subscriptions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-white/60 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+<div class="flex items-center gap-3">
+<span class="text-right">
+<p class="text-sm font-semibold text-white">Alex Obsidian</p>
+<p class="text-[0.65rem] text-white/40 uppercase tracking-tighter">Gold Tier Member</p>
+</span>
+<img alt="User avatar" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="close-up portrait of a stylish young man with warm cinematic lighting and dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyQFdKpSeVyDzhC4MUsTwo90E4t7HYrLXjIAj2DECQwLDHcM1j3TZxMVXlznt-x1eyvH-OEyp5DPnbROQaFsTNzV8f6NdcPWDERr1fSwDHb6gs2qd8-tBMjuLBCSWRctmI15qXJiduhk1YQCmk9lZulJ5_Uid_2_Z5AjZswh6Mko1m5MwdakTak4nVQaadZvhhyTp3ThtKDznDxqg1oR5bX_XzaK6c2u3-ukj601V11FibtnQIGtjk56tAUZSCxmUIejK3AAF9U4g"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-28 px-10 pb-20 max-w-7xl"><div class="mb-8 p-4 rounded-2xl glass-card border border-primary/40 shadow-[0_0_20px_rgba(255,87,34,0.1)] flex flex-col sm:flex-row items-center justify-between gap-4 animate-pulse-slow">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="text-white font-semibold text-sm sm:text-base">Action Required</p>
+<p class="text-white/60 text-xs sm:text-sm italic">Low balance for upcoming Netflix renewal ($5.50 shortfall)</p>
+</div>
+</div>
+<button class="whitespace-nowrap bg-primary-container text-on-primary-container text-xs font-bold px-6 py-2.5 rounded-full hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+        Top Up Now
+    </button>
+</div>
+<!-- Header & Stats Row -->
+<section class="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+<div>
+<p class="label-md uppercase tracking-widest text-primary mb-2">Operational Overview</p>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-white mb-4">Command Center</h1>
+</div>
+<div class="flex gap-12">
+<div class="text-right">
+<p class="label-md uppercase tracking-[0.2em] text-white/30 text-[0.65rem] mb-1">Monthly Burn</p>
+<p class="text-3xl font-bold text-white">$428.50</p>
+</div>
+<div class="text-right border-l border-white/10 pl-12">
+<p class="label-md uppercase tracking-[0.2em] text-white/30 text-[0.65rem] mb-1">Active Assets</p>
+<p class="text-3xl font-bold text-primary">12</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Hero: Upcoming Subscription Card -->
+<div class="col-span-12 md:col-span-7 lg:col-span-8 glass-card rounded-3xl p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-[80px] rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-12">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center">
+<img alt="Adobe Creative Cloud" class="w-8 h-8 object-contain" data-alt="Adobe Creative Cloud brand icon with clean red and white aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTJ3I_C5d0pjq43nd1oBTehuVhVSE8UTpEDgwzvLrlKjYeX6-3hgLg53sYEU0LIsWZ8J3z_NNOURL1hHSS74DrAmbw844omlQFcrVbqPTMRdxECKlK5lcayEEoJGW62lavIp8cC8OirxB2lJymyJ6NwABBnU9QsPxyGSg6r_hI21HE5LGFfZbtUAOyaUh90mJjEd-VWqLiyAWxgUF2fCX_0ZppNRpbhKEb8EdmcdqJyOz9dy7UPTCIdAzB7TBMp13ILjOLVNeFrzU"/>
+</div>
+<div>
+<h3 class="headline-sm font-medium text-white">Adobe Creative Cloud</h3>
+<p class="text-white/40 text-sm">Full Creative Suite Plan</p>
+</div>
+</div>
+<span class="bg-primary/10 text-primary px-4 py-1 rounded-full text-xs font-semibold border border-primary/20 uppercase tracking-wider">Upcoming</span>
+</div>
+<div class="grid grid-cols-2 gap-8 mt-auto">
+<div>
+<p class="label-md uppercase tracking-widest text-white/30 text-[0.65rem] mb-1">Renewal Date</p>
+<p class="text-2xl font-bold text-white">Oct 24, 2023</p>
+</div>
+<div class="text-right">
+<p class="label-md uppercase tracking-widest text-white/30 text-[0.65rem] mb-1">Estimated Cost</p>
+<p class="text-4xl font-extrabold text-primary text-glow">$54.99</p>
+</div>
+</div>
+<div class="mt-10 flex gap-4">
+<button class="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-8 rounded-xl transition-all border border-white/5">
+                            Manage Billing
+                        </button>
+<button class="text-primary font-bold py-3 px-4 hover:underline">
+                            View Invoice
+                        </button>
+</div>
+</div>
+</div>
+<!-- Autopay Card Preview -->
+<div class="col-span-12 md:col-span-5 lg:col-span-4 bg-gradient-to-br from-[#1c1b1b] to-surface rounded-3xl p-8 border border-outline-variant/15 flex flex-col justify-between h-[340px] shadow-2xl">
+<div class="flex justify-between items-start">
+<div class="w-12 h-8 bg-white/10 rounded-md flex items-center justify-center">
+<div class="w-6 h-6 bg-secondary/20 rounded-full blur-sm"></div>
+</div>
+<p class="text-[0.65rem] uppercase tracking-widest text-white/40 font-bold">Default Pay</p>
+</div>
+<div>
+<p class="text-white/30 text-xs tracking-[0.2em] mb-4">CARD NUMBER</p>
+<p class="text-xl font-bold tracking-[0.15em] text-white">•••• •••• •••• 9024</p>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-white/30 text-[0.6rem] tracking-[0.2em] mb-1">EXPIRY</p>
+<p class="text-sm font-semibold text-white">09 / 28</p>
+</div>
+<div class="text-right">
+<img alt="Visa Logo" class="h-6 object-contain opacity-60" data-alt="Minimalist white visa logo on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFW3CUIByJVOAeTeRpLmnWrn0qnFOGOAyMbx2QuWKCHx7cAQj-Ajdt2RvXVl5eVOyj6btmov9RIP03fkd_PeI6M1be3_TQie36tDuFpnm2Ud4-idI0gKygkYUitC1CIWKGxzar1ktEtPu47PZKWqOVzoRPVonY3SH1VGGoKeEYYuNScDD2_aQFShise1nI8_4enJDg6mVOzO65Xfta89h1z_A3xSGx-vLu6-66Z1Fsxt04BJwr1prc_68oI20KnKl2zkNSNlYaLI"/>
+</div>
+</div>
+</div>
+<!-- Calendar Widget -->
+<div class="col-span-12 md:col-span-5 glass-card rounded-3xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="headline-sm font-medium text-white">Payment Calendar</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-white/5 rounded-full text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full text-white/40 hover:text-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 text-center gap-y-4">
+<span class="text-[0.65rem] font-bold text-white/20">S</span>
+<span class="text-[0.65rem] font-bold text-white/20">M</span>
+<span class="text-[0.65rem] font-bold text-white/20">T</span>
+<span class="text-[0.65rem] font-bold text-white/20">W</span>
+<span class="text-[0.65rem] font-bold text-white/20">T</span>
+<span class="text-[0.65rem] font-bold text-white/20">F</span>
+<span class="text-[0.65rem] font-bold text-white/20">S</span>
+<!-- Calendar Days Simplified -->
+<span class="text-sm text-white/40 py-2">20</span>
+<span class="text-sm text-white/40 py-2">21</span>
+<span class="text-sm text-white/40 py-2">22</span>
+<span class="text-sm text-white/40 py-2">23</span>
+<span class="text-sm text-white font-bold py-2 relative">
+                        24
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></span>
+</span>
+<span class="text-sm text-white/40 py-2">25</span>
+<span class="text-sm text-white/40 py-2">26</span>
+<span class="text-sm text-white/40 py-2">27</span>
+<span class="text-sm text-white font-bold py-2 relative">
+                        28
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-secondary rounded-full"></span>
+</span>
+<span class="text-sm text-white/40 py-2">29</span>
+<span class="text-sm text-white/40 py-2">30</span>
+<span class="text-sm text-white/40 py-2">01</span>
+<span class="text-sm text-white/40 py-2">02</span>
+<span class="text-sm text-white/40 py-2">03</span>
+</div>
+<div class="mt-8 pt-8 border-t border-white/5 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<p class="text-xs text-white/60">Adobe Renewal ($54.99)</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<p class="text-xs text-white/60">Netflix Standard ($15.49)</p>
+</div>
+</div>
+</div>
+<!-- Subscriptions Summary List -->
+<div class="col-span-12 md:col-span-7 glass-card rounded-3xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="headline-sm font-medium text-white">Active Subscriptions</h3>
+<button class="text-primary text-xs font-bold uppercase tracking-widest hover:opacity-80">View All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-all group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#1DA1F2]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1DA1F2]">star</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">X Premium</h4>
+<p class="text-[0.7rem] text-white/40">Renews in 4 days</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-white">$8.00</p>
+<p class="text-[0.6rem] uppercase tracking-tighter text-white/30">Monthly</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-all group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#E50914]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#E50914]">movie</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Netflix</h4>
+<p class="text-[0.7rem] text-white/40">Renews in 8 days</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-white">$15.49</p>
+<p class="text-[0.6rem] uppercase tracking-tighter text-white/30">Monthly</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-all group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-[#1DB954]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1DB954]">music_note</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Spotify</h4>
+<p class="text-[0.7rem] text-white/40">Renews in 12 days</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-white">$10.99</p>
+<p class="text-[0.6rem] uppercase tracking-tighter text-white/30">Monthly</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Transaction History -->
+<div class="col-span-12 glass-card rounded-3xl p-8 mb-10">
+<div class="flex justify-between items-center mb-10">
+<h3 class="headline-sm font-medium text-white">Transaction History</h3>
+<div class="flex gap-4">
+<button class="bg-surface-container-lowest text-white/60 text-xs px-4 py-2 rounded-full hover:text-white transition-all">Download PDF</button>
+<button class="bg-surface-container-lowest text-white/60 text-xs px-4 py-2 rounded-full hover:text-white transition-all">Filter</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-white/5">
+<th class="pb-4 label-md uppercase tracking-widest text-white/20 text-[0.65rem]">Service</th>
+<th class="pb-4 label-md uppercase tracking-widest text-white/20 text-[0.65rem]">Date</th>
+<th class="pb-4 label-md uppercase tracking-widest text-white/20 text-[0.65rem]">Status</th>
+<th class="pb-4 label-md uppercase tracking-widest text-white/20 text-[0.65rem] text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="group hover:bg-white/[0.02]">
+<td class="py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">cloud</span>
+</div>
+<span class="text-sm font-medium text-white">iCloud+ 2TB</span>
+</div>
+</td>
+<td class="py-5 text-sm text-white/50">Oct 14, 2023</td>
+<td class="py-5">
+<span class="text-[0.65rem] font-bold uppercase text-[#4ade80] bg-[#4ade80]/10 px-2 py-1 rounded">Success</span>
+</td>
+<td class="py-5 text-sm font-bold text-white text-right">$9.99</td>
+</tr>
+<tr class="group hover:bg-white/[0.02]">
+<td class="py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-secondary">shopping_bag</span>
+</div>
+<span class="text-sm font-medium text-white">Amazon Prime</span>
+</div>
+</td>
+<td class="py-5 text-sm text-white/50">Oct 12, 2023</td>
+<td class="py-5">
+<span class="text-[0.65rem] font-bold uppercase text-[#4ade80] bg-[#4ade80]/10 px-2 py-1 rounded">Success</span>
+</td>
+<td class="py-5 text-sm font-bold text-white text-right">$14.99</td>
+</tr>
+<tr class="group hover:bg-white/[0.02]">
+<td class="py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-tertiary">code</span>
+</div>
+<span class="text-sm font-medium text-white">GitHub Pro</span>
+</div>
+</td>
+<td class="py-5 text-sm text-white/50">Oct 10, 2023</td>
+<td class="py-5">
+<span class="text-[0.65rem] font-bold uppercase text-[#f87171] bg-[#f87171]/10 px-2 py-1 rounded">Failed</span>
+</td>
+<td class="py-5 text-sm font-bold text-white text-right">$4.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Element -->
+<div class="fixed bottom-10 right-10 z-50">
+<button class="flex items-center gap-3 bg-primary-container text-on-primary-container px-6 py-4 rounded-full shadow-[0_20px_40px_rgba(255,87,34,0.3)] hover:scale-105 active:scale-95 transition-all font-bold">
+<span class="material-symbols-outlined">add</span>
+            Add New Sub
+        </button>
+</div>
+</body></html>

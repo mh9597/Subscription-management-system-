@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Confirmed | Luminous Obsidian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #131313;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary-fixed": "#001e2e",
+                      "secondary": "#cdbdff",
+                      "on-primary-fixed-variant": "#862200",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#e4beb4",
+                      "on-primary-fixed": "#3b0900",
+                      "tertiary-container": "#019ad8",
+                      "background": "#131313",
+                      "primary-container": "#ff5722",
+                      "on-primary": "#5f1500",
+                      "primary": "#ffb5a0",
+                      "error": "#ffb4ab",
+                      "surface-container-low": "#1c1b1b",
+                      "on-tertiary-container": "#002d43",
+                      "on-secondary-fixed-variant": "#4f00d0",
+                      "outline-variant": "#5b4039",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "surface-tint": "#ffb5a0",
+                      "primary-fixed": "#ffdbd1",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-secondary": "#370096",
+                      "on-error": "#690005",
+                      "secondary-container": "#5203d5",
+                      "surface-container": "#201f1f",
+                      "secondary-fixed-dim": "#cdbdff",
+                      "on-primary-container": "#541200",
+                      "on-tertiary": "#00344c",
+                      "surface-container-high": "#2a2a2a",
+                      "outline": "#ab8980",
+                      "surface-dim": "#131313",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-fixed": "#e8deff",
+                      "on-secondary-container": "#c0acff",
+                      "on-surface": "#e5e2e1",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-fixed-variant": "#004c6d",
+                      "surface-container-highest": "#353534",
+                      "tertiary-fixed-dim": "#86cfff",
+                      "tertiary": "#86cfff",
+                      "tertiary-fixed": "#c8e6ff",
+                      "on-secondary-fixed": "#20005f",
+                      "on-error-container": "#ffdad6",
+                      "surface-bright": "#3a3939",
+                      "surface": "#131313",
+                      "inverse-primary": "#b02f00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center py-12 px-4 selection:bg-primary-container selection:text-white">
+<!-- Header / Brand Anchor -->
+<nav class="w-full max-w-2xl mb-12 flex justify-center items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="text-xl font-bold tracking-tighter text-[#ff5722] font-headline">Luminous Obsidian</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-lg space-y-10 relative">
+<!-- Background Glow Accents -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-48 h-48 bg-secondary/10 rounded-full blur-[80px] pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="text-center space-y-6 relative z-10">
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary-container/10 border border-primary-container/20 mb-4">
+<span class="material-symbols-outlined text-primary-container text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface">Payment Confirmed</h1>
+<p class="text-on-surface-variant max-w-xs mx-auto text-body-md">Your subscription is now active and your digital command center is ready.</p>
+</section>
+<!-- Transaction Summary Card (Signature Component) -->
+<section class="glass-card rounded-xl p-8 relative overflow-hidden group">
+<!-- Glass Reflection Effect -->
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 space-y-8">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] text-primary font-bold">Subscription</p>
+<h2 class="text-2xl font-bold text-on-surface">Netflix Premium</h2>
+</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center border border-outline-variant/20">
+<img alt="Service Logo" class="w-8 h-8 object-contain opacity-80" data-alt="Netflix company logo minimal icon on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmFMj71btHwRS7lB4YWlWO7rAeBNP6hD6Bq9aqr_HkEci7NkkCccyu0UuJZAGmvepDbIzRjaWFPS_uwSSH4C_4bsBtTTl8nUtHUpzL1Az7O7pBq0DaJcRrLTnVN2PyhTw_5b9HKLmgg9NWS2IOq-ngOi26_nRLoD6kNqeVp5IM7zdGbdOS7oWi0CWxJ2jrypla9ARSLX9QGig_Jg9v88EgwY5fA7pxHtIe1dpNB75CaDnPJeSvmZ2UoFPBPTlQWs1Yh4F5ncNIXos"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-8">
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Amount</p>
+<p class="text-xl font-bold text-on-surface">$19.99<span class="text-sm font-normal text-white/40 ml-1">/mo</span></p>
+</div>
+<div class="space-y-1 text-right">
+<p class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Date</p>
+<p class="text-lg font-medium text-on-surface">Oct 24, 2024</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Transaction ID</p>
+<p class="text-xs font-mono text-secondary tracking-tighter">#OBS-99283-KLA</p>
+</div>
+<div class="space-y-1 text-right">
+<p class="text-[10px] uppercase tracking-[0.2em] text-white/40 font-medium">Status</p>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-wider border border-tertiary/20">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span> Secure
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Action -->
+<section class="flex flex-col items-center gap-6">
+<a class="group relative inline-flex items-center justify-center px-10 py-5 bg-primary-container text-on-primary font-bold text-lg rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,87,34,0.3)] overflow-hidden" href="#">
+<span class="relative z-10">Manage Subscriptions</span>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+</a>
+<p class="text-xs text-white/30 italic">Need help? Reply to this email or visit our help center.</p>
+</section>
+<!-- Visual Separator Image -->
+<div class="w-full h-32 rounded-xl overflow-hidden mt-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Decorative Atmosphere" class="w-full h-full object-cover" data-alt="abstract tech background with glowing geometric shapes and deep obsidian glass textures with orange light leaks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtHAJuM9YNrzkBg-f5OUhLji6KHWa4D5-m19q3HuE7kA5mQ3H7jBnkqC8Nbf3Wg6uGiKqIlEaZ3BTuLdU_DhjbBHdsGSGGewaJKU0nabXclz4cj7Vbp3ZKmEWP_dZpqLWrUISV-R8u7z5oxxb5GnVvOWx4Nv0u6rxi9laqO-L5LIwo-yUBPF-m9r1pa25eU6bA73zsNaoExp8yjBcZA5RbitEm8YlwH17XD6kNd4BJXsMbb5OLQNRhnoCYOq_PFIrU17gkeADFv5w"/>
+</div>
+</main>
+<!-- Footer / Bottom Anchor -->
+<footer class="w-full max-w-2xl mt-20 pt-12 border-t border-white/5 space-y-8">
+<div class="flex flex-col items-center gap-6">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest rounded-full border border-white/5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">lock</span>
+<p class="text-[10px] uppercase tracking-widest text-white/40">© 2024 Luminous Obsidian. Securely encrypted.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-8">
+<a class="text-[12px] uppercase tracking-widest text-white/40 hover:text-[#ffb5a0] transition-opacity duration-300" href="#">Privacy Policy</a>
+<a class="text-[12px] uppercase tracking-widest text-white/40 hover:text-[#ffb5a0] transition-opacity duration-300" href="#">Security Standards</a>
+<a class="text-[12px] uppercase tracking-widest text-white/40 hover:text-[#ffb5a0] transition-opacity duration-300" href="#">Support</a>
+</nav>
+<div class="flex gap-6">
+<a class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/60 hover:text-[#ff5722] hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/60 hover:text-[#ff5722] hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 text-white/60 hover:text-[#ff5722] hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">podcasts</span>
+</a>
+</div>
+<p class="text-[10px] text-center text-white/20 max-w-sm">
+                You're receiving this because you subscribed to automated billing notifications. To change how you receive these alerts, update your dashboard preferences.
+            </p>
+</div>
+</footer>
+</body></html>

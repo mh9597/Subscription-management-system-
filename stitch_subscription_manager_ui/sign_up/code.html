@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | Luminous Obsidian</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#5c0b00",
+                    "error-container": "#9f0519",
+                    "surface": "#0e0e0e",
+                    "on-primary-container": "#4b0700",
+                    "secondary": "#ff6a9e",
+                    "on-background": "#ffffff",
+                    "on-primary-fixed": "#000000",
+                    "surface-variant": "#262626",
+                    "surface-container-lowest": "#000000",
+                    "surface-container-low": "#131313",
+                    "on-surface": "#ffffff",
+                    "primary-container": "#ff775b",
+                    "on-secondary-fixed": "#6c0034",
+                    "tertiary-fixed": "#f99f22",
+                    "primary-fixed-dim": "#ff5c3c",
+                    "primary-dim": "#ff7255",
+                    "on-tertiary-fixed-variant": "#573300",
+                    "surface-tint": "#ff8f77",
+                    "on-secondary-container": "#fff5f6",
+                    "secondary-container": "#ba005f",
+                    "background": "#0e0e0e",
+                    "tertiary-dim": "#e99210",
+                    "on-tertiary": "#593400",
+                    "surface-dim": "#0e0e0e",
+                    "surface-container-highest": "#262626",
+                    "on-surface-variant": "#adaaaa",
+                    "inverse-surface": "#fcf9f8",
+                    "on-tertiary-container": "#4b2b00",
+                    "on-secondary": "#470020",
+                    "surface-bright": "#2c2c2c",
+                    "surface-container": "#191a1a",
+                    "primary": "#ff8f77",
+                    "secondary-fixed-dim": "#ffadc3",
+                    "on-error": "#490006",
+                    "on-secondary-fixed-variant": "#a10051",
+                    "primary-fixed": "#ff775b",
+                    "inverse-primary": "#ba2000",
+                    "error": "#ff716c",
+                    "tertiary-fixed-dim": "#e99210",
+                    "secondary-fixed": "#ffc1d1",
+                    "outline-variant": "#484848",
+                    "surface-container-high": "#1f2020",
+                    "on-error-container": "#ffa8a3",
+                    "on-primary": "#600c00",
+                    "tertiary-container": "#f99f22",
+                    "secondary-dim": "#ff6a9e",
+                    "outline": "#767575",
+                    "tertiary": "#ffb152",
+                    "on-tertiary-fixed": "#2a1600",
+                    "error-dim": "#d7383b",
+                    "inverse-on-surface": "#565555"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .light-leak {
+            background: radial-gradient(circle at center, rgba(255, 143, 119, 0.15) 0%, rgba(255, 143, 119, 0) 70%);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #ff8f77 0%, #ff775b 100%);
+            text-shadow: 0px 1px 2px rgba(96, 12, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen relative overflow-x-hidden selection:bg-primary/30">
+<!-- Atmospheric Background Elements -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] light-leak blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] light-leak blur-[100px] opacity-60"></div>
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]"></div>
+</div>
+<!-- Header Navigation (TopAppBar) -->
+<header class="fixed top-0 w-full z-50 bg-transparent">
+<nav class="flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<div class="text-2xl font-headline font-bold bg-gradient-to-r from-[#ff8f77] to-[#ff775b] bg-clip-text text-transparent tracking-wide">
+                Luminous Obsidian
+            </div>
+<div class="flex items-center gap-6">
+<span class="text-on-surface-variant text-sm font-label">Already have an account?</span>
+<a class="text-primary font-headline font-bold hover:text-white transition-colors duration-300" href="#">Sign In</a>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-white transition-colors">help_outline</span>
+</div>
+</nav>
+</header>
+<!-- Main Registration Shell -->
+<main class="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-20 pb-12">
+<!-- Registration Card Container -->
+<div class="w-full max-w-lg glass-panel rounded-xl p-8 md:p-12 shadow-[0px_20px_40px_rgba(0,0,0,0.4)] border border-outline-variant/15">
+<!-- Headline -->
+<div class="text-center mb-10">
+<h1 class="text-3xl md:text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-3">Begin Your Journey</h1>
+<p class="text-on-surface-variant font-label max-w-xs mx-auto">Join the elite network of the Luminous Obsidian ecosystem today.</p>
+</div>
+<!-- Social Registration Bento Grid -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<button class="flex items-center justify-center gap-3 py-3 px-4 rounded-md bg-surface-container-highest/80 hover:bg-surface-container-highest transition-all duration-300 group">
+<img alt="Google Logo" class="w-5 h-5" data-alt="Official Google color logo icon on a transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFVhGyW3bhIT2-ZgisxOlqsfHe-ttJOAgH7sCM9Aeh7b8g9222kIxfzhYxXSu53M0rVOA1CKRa2ZR7d6isXOlujxne3sFXi63UcomxAu_SM1IbSxJVygDEOPEPEmE_368JC1naF8sGKA7KR5Ybrynl-VID9e-ygxkHNLzaF6IWaZJlJKbkATItQ0OdFAi0a75aGK_yDvGpT1YaDOm6D8Z1QkKy8YPjSpURnQBI_Bc36fp6DYz-IAYBzYJzPasNryZmet2hX13DTMc"/>
+<span class="text-sm font-label font-semibold text-on-surface">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 px-4 rounded-md bg-surface-container-highest/80 hover:bg-surface-container-highest transition-all duration-300 group">
+<img alt="Apple Logo" class="w-5 h-5 invert" data-alt="Official Apple logo icon in white for dark mode compatibility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnjTzgs1bH3yk3XgwrdpBaYbKQ1NQi4J17EZGH9pont0VqUgqICD5Wjh-QYjC26-sa0iWKWhTp9ox433L5YVS87amLYzcNvNiLnKBzNVoXI7j_96ipgXuiY5KW5iJO0HlYEtlz_eKg8jo-7dKNvpsFP9uC9MGgiLNleRvAQGBup_misXu2tbGoTUj7LnCmi4lCSzoeTUm0gtDs6WqsHmGCF6EzFOR7ClX82DyqSZr97cI2_zBzpY5x7noBVfhYK_UKWLXxZbqNnb4"/>
+<span class="text-sm font-label font-semibold text-on-surface">Apple</span>
+</button>
+</div>
+<div class="relative flex items-center justify-center mb-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<span class="relative px-4 bg-transparent text-on-surface-variant text-xs font-label uppercase tracking-widest">or continue with email</span>
+</div>
+<!-- Registration Form -->
+<form class="space-y-6">
+<!-- Full Name -->
+<div class="space-y-2">
+<label class="block text-xs font-label font-semibold text-on-surface-variant tracking-wider uppercase ml-1">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">person</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-md py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all font-body" placeholder="John Obsidian" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-2">
+<label class="block text-xs font-label font-semibold text-on-surface-variant tracking-wider uppercase ml-1">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">alternate_email</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-md py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all font-body" placeholder="name@luminous.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2">
+<label class="block text-xs font-label font-semibold text-on-surface-variant tracking-wider uppercase ml-1">Secure Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">lock</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-md py-4 pl-12 pr-12 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/50 transition-all font-body" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl cursor-pointer hover:text-white transition-colors">visibility</span>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start gap-3 mt-4">
+<div class="flex items-center h-5">
+<input class="h-5 w-5 rounded border-outline-variant/30 bg-surface-container-highest text-primary focus:ring-primary/40 focus:ring-offset-background transition-all" id="terms" name="terms" type="checkbox"/>
+</div>
+<label class="text-sm font-label text-on-surface-variant leading-tight" for="terms">
+                        I agree to the <a class="text-primary hover:text-primary-container transition-colors" href="#">Terms of Service</a> and <a class="text-primary hover:text-primary-container transition-colors" href="#">Privacy Policy</a>.
+                    </label>
+</div>
+<!-- Primary Action -->
+<button class="w-full gradient-btn text-on-primary py-4 rounded-full font-headline font-bold text-lg shadow-[0px_10px_20px_rgba(255,143,119,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300" type="submit">
+                    Create Account
+                </button>
+</form>
+<!-- Bottom Disclaimer -->
+<div class="mt-8 text-center">
+<p class="text-xs font-label text-on-surface-variant leading-relaxed">
+                    By joining, you consent to receive periodic updates about Obsidian features. You can opt-out at any time.
+                </p>
+</div>
+</div>
+<!-- Secondary Decoration (Asymmetric Element) -->
+<div class="hidden lg:block absolute right-[10%] top-1/2 -translate-y-1/2 w-64 h-64 opacity-20">
+<div class="w-full h-full glass-panel rounded-full border border-primary/20 flex items-center justify-center p-8">
+<div class="w-full h-full rounded-full border border-primary/40 animate-pulse"></div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="fixed bottom-0 w-full z-50 bg-transparent">
+<div class="flex justify-center items-center gap-6 px-8 py-4 w-full text-on-surface-variant font-label text-sm">
+<span class="opacity-60">© 2024 Luminous Obsidian. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

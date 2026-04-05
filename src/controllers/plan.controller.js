@@ -33,4 +33,17 @@ const createPlan = async (req, res) => {
   }
 };
 
-module.exports = { getPlans, createPlan };
+// GET /api/plans/:id — public
+const getPlanById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const plan = await prisma.plan.findUnique({ where: { id } });
+    if (!plan) return sendError(res, 404, 'Plan not found.');
+    res.status(200).json({ data: plan, message: 'Plan fetched successfully' });
+  } catch (err) {
+    sendError(res, 500, 'Server error', err);
+  }
+};
+
+module.exports = { getPlans, getPlanById, createPlan };
+

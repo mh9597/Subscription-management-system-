@@ -10,11 +10,18 @@ const app = express();
 app.use(helmet());
 
 // ── CORS — allow both Manan's frontend ports ──────────────
-const allowedOrigins = [
-  'http://localhost:5173', // Vite default
-  'http://localhost:3000', // CRA / Next.js default
-  'http://localhost:4173', // Vite preview
+const defaultOrigins = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:3100',
+  'http://localhost:5173',
+  'http://localhost:4173',
 ];
+const envOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((v) => v.trim())
+  .filter(Boolean);
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 app.use(cors({
   origin: (origin, callback) => {
     // Allow Postman / curl (no origin) and listed origins

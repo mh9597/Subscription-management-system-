@@ -1,7 +1,8 @@
 const prisma = require('../config/db');
 const { sendError } = require('../config/errorHelper');
+const { getEligibilityFromHistory } = require('../utils/discount');
+const { hasGlobalAccess } = require('../utils/roles');
 
-// GET /api/discounts — public
 const getDiscounts = async (req, res) => {
   try {
     const discounts = await prisma.discount.findMany({ orderBy: { createdAt: 'desc' } });
@@ -11,7 +12,35 @@ const getDiscounts = async (req, res) => {
   }
 };
 
-// POST /api/discounts — protected
+// GET /api/discounts/eligibility - protected
+const getDiscountEligibility = async (req, res) => {
+  try {
+    const targetUserId =
+      hasGlobalAccess(req.user?.role) && req.query.userId ? req.query.userId : req.user.userId;
+
+    const aggregate = await prisma.payment.aggregate({
+      _sum: { amount: true },
+      _count: { id: true },
+      where: { invoice: { subscription: { userId: targetUserId } } },
+    });
+
+    const eligibility = getEligibilityFromHistory({
+      totalPaid: aggregate?._sum?.amount || 0,
+      paymentsCount: aggregate?._count?.id || 0,
+    });
+
+    return res.status(200).json({
+      data: {
+        userId: targetUserId,
+        ...eligibility,
+      },
+      message: 'Discount eligibility fetched successfully',
+    });
+  } catch (err) {
+    return sendError(res, 500, 'Server error', err);
+  }
+};
+
 const createDiscount = async (req, res) => {
   try {
     const { type, value, minPurchase, startDate, endDate } = req.body;
@@ -37,7 +66,6 @@ const createDiscount = async (req, res) => {
   }
 };
 
-// PUT /api/discounts/:id — protected
 const updateDiscount = async (req, res) => {
   try {
     const { type, value, minPurchase, startDate, endDate } = req.body;
@@ -58,7 +86,6 @@ const updateDiscount = async (req, res) => {
   }
 };
 
-// DELETE /api/discounts/:id — protected
 const deleteDiscount = async (req, res) => {
   try {
     await prisma.discount.delete({ where: { id: req.params.id } });
@@ -69,4 +96,10 @@ const deleteDiscount = async (req, res) => {
   }
 };
 
-module.exports = { getDiscounts, createDiscount, updateDiscount, deleteDiscount };
+module.exports = {
+  getDiscounts,
+  getDiscountEligibility,
+  createDiscount,
+  updateDiscount,
+  deleteDiscount,
+};
